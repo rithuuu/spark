@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D face — follows your cursor</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2d2760; overflow: hidden; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .hint { position: fixed; left: 0; right: 0; bottom: 18px; text-align: center; color: #fff9; font-size: 13px; letter-spacing: .04em; pointer-events: none; }
+  #depthView { position: fixed; top: 12px; left: 12px; width: 220px; height: 220px; border: 2px solid #fff6; display: none; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<canvas id="depthView" width="512" height="512"></canvas>
+<div class="hint">Move your cursor · click an eye to wink · press D to see the depth map</div>
+
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- tweak here ----------
+const CFG = {
+  image: 'assets/face.png',        // the 2D portrait (eyes cut out)
+  eyes: {                          // separate eye layers sitting behind the cut-outs, in image pixels (1024 x 1024)
+    L: { plate: 'assets/plate-l.png', px: [317, 541, 153, 110], iris: 'assets/iris-l.png', ix: [352, 507, 106, 139] },
+    R: { plate: 'assets/plate-r.png', px: [547, 540, 154, 111], iris: 'assets/iris-r.png', ix: [561, 506, 105, 140] }
+  },
+  depth: 0.42,        // how far the face bulges toward you (world units, image is 2 wide)
+  turn: { y: 0.42, x: 0.30 },   // radians the head turns at full lean
+  gaze: { x: 20, y: 13 },       // px the irises travel (on top of the head turn)
+  ease: 0.09,
+  light: 0.45         // strength of the soft shading that sells the volume
+};
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x2d2760);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+camera.position.set(0, 0, 6.2);
+
+const loader = new THREE.TextureLoader();
+const load = u => new Promise((res, rej) => loader.load(u, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t); }, undefined, rej));
+
+// ---------- procedural depth map: a head-shaped relief painted from the illustration's layout ----------
+function buildDepth() {
+  const S = 512, k = S / 1024, c = document.getElementById('depthView'), g = c.getContext('2d');
+  c.width = c.height = S;
+  g.fillStyle = '#000'; g.fillRect(0, 0, S, S);
+  g.globalCompositeOperation = 'lighten';
+  // soft blob: centre value a, edge value b, plateau until `hold` of the radius
+  const blob = (x, y, rx, ry, a, b, hold = 0) => {
+    g.save(); g.translate(x * k, y * k); g.scale(rx * k, ry * k);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    const f = v => `rgb(${Math.round(v * 255)},${Math.round(v * 255)},${Math.round(v * 255)})`;
+    gr.addColorStop(0, f(a)); if (hold) gr.addColorStop(hold, f(a + (b - a) * hold * .4)); gr.addColorStop(1, f(b));
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, 6.2832); g.fill(); g.restore();
+  };
+  blob(512, 650, 400, 500, .42, .12);             // the hair mass sits behind the face
+  blob(238, 600, 55, 85, .55, .35); blob(786, 600, 55, 85, .55, .35);   // ears
+  blob(508, 650, 250, 235, 1, .62, .35);          // the face: a dome that falls off at the jaw
+  blob(512, 470, 215, 90, .9, .6);                // forehead / bangs overhang
+  blob(396, 487, 88, 26, 1, .8); blob(626, 487, 88, 26, 1, .8);         // brow ridges
+  blob(512, 668, 52, 56, 1.0, .72);               // nose
+  blob(512, 752, 95, 42, 1, .78);                 // lips
+  blob(375, 690, 85, 70, .95, .75); blob(655, 690, 85, 70, .95, .75);   // cheeks
+  g.globalCompositeOperation = 'source-over';
+  return c;
+}
+
+const [faceTex, ...eyeTex] = await Promise.all([CFG.image, CFG.eyes.L.plate, CFG.eyes.L.iris, CFG.eyes.R.plate, CFG.eyes.R.iris].map(load));
+const depthCanvas = buildDepth();
+const depthTex = new THREE.CanvasTexture(depthCanvas); depthTex.minFilter = depthTex.magFilter = THREE.LinearFilter;
+
+// ---------- the head ----------
+const head = new THREE.Group(); scene.add(head);
+const mat = new THREE.ShaderMaterial({
+  uniforms: { uMap: { value: faceTex }, uDepth: { value: depthTex }, uScale: { value: CFG.depth }, uLight: { value: new THREE.Vector3(.3, .5, 1) }, uK: { value: CFG.light } },
+  transparent: false, side: THREE.DoubleSide,
+  vertexShader: `uniform sampler2D uDepth; uniform float uScale; varying vec2 vUv;
+    void main(){ vUv = uv; vec3 p = position; p.z += texture2D(uDepth, uv).r * uScale; gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }`,
+  fragmentShader: `uniform sampler2D uMap, uDepth; uniform vec3 uLight; uniform float uK, uScale; varying vec2 vUv;
+    void main(){
+      vec4 c = texture2D(uMap, vUv); if (c.a < .5) discard;
+      float t = 1.0/256.0;
+      float dx = texture2D(uDepth, vUv + vec2(t,0)).r - texture2D(uDepth, vUv - vec2(t,0)).r;
+      float dy = texture2D(uDepth, vUv + vec2(0,t)).r - texture2D(uDepth, vUv - vec2(0,t)).r;
+      vec3 n = normalize(vec3(-dx * uScale * 60.0, -dy * uScale * 60.0, 1.0));
+      float l = dot(n, normalize(uLight));
+      c.rgb *= 1.0 + uK * (l - .85);
+      gl_FragColor = vec4(c.rgb, 1.0);
+      #include <colorspace_fragment>
+    }`
+});
+const face = new THREE.Mesh(new THREE.PlaneGeometry(2, 2, 300, 300), mat);
+head.add(face);
+
+// ---------- the eyes: whites + iris + skin, all sitting just behind the cut-outs ----------
+const toW = (px, py) => [(px - 512) / 512, -(py - 512) / 512];
+const sizeW = v => v / 512;
+const EYE_Z = CFG.depth * 0.55;
+const skin = new THREE.MeshBasicMaterial({ color: 0xefb98b });
+const lidMat = new THREE.MeshBasicMaterial({ color: 0x050404, transparent: true, opacity: 0 });
+const quad = (tex, w, h) => new THREE.Mesh(new THREE.PlaneGeometry(sizeW(w), sizeW(h)), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+
+const eyes = [];
+[['L', 0], ['R', 2]].forEach(([key, ti]) => {
+  const E = CFG.eyes[key], [px, py, pw, ph] = E.px, [ix, iy, iw, ih] = E.ix;
+  const [cx, cy] = toW(px + pw / 2, py + ph / 2);
+  const grp = new THREE.Group(); grp.position.set(cx, cy, EYE_Z);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(sizeW(pw + 60), sizeW(ph + 50)), skin); back.position.z = -.004; head.add(back); back.position.x = cx; back.position.y = cy; back.position.z = EYE_Z - .02;
+  grp.add(quad(eyeTex[ti], pw, ph));
+  const iris = quad(eyeTex[ti + 1], iw, ih);
+  const [icx, icy] = toW(ix + iw / 2, iy + ih / 2);
+  iris.userData.home = [icx - cx, icy - cy]; iris.position.set(icx - cx, icy - cy, .004); grp.add(iris);
+  const lid = new THREE.Mesh(new THREE.PlaneGeometry(sizeW(pw + 10), sizeW(9)), lidMat.clone()); lid.position.set(0, -sizeW(ph) * .18, .008); grp.add(lid);
+  head.add(grp);
+  eyes.push({ grp, iris, lid, open: 1, target: 1, shutUntil: 0, hit: grp.children[0] });
+});
+
+// ---------- pointer ----------
+let tx = 0, ty = 0, cx = 0, cy = 0, idle = true;
+addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = -(e.clientY / innerHeight * 2 - 1); idle = false; }, { passive: true });
+document.addEventListener('pointerleave', () => { tx = ty = 0; });
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+addEventListener('pointerdown', e => {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); ray.setFromCamera(ndc, camera);
+  // a click near either eye winks it (the eye is behind the cut-out, so test the point on the face plane around it)
+  const pt = new THREE.Vector3(); ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -EYE_Z), pt);
+  head.worldToLocal(pt);
+  eyes.forEach(E => { if (Math.hypot(pt.x - E.grp.position.x, pt.y - E.grp.position.y) < .21) wink(E); });
+});
+const wink = E => { E.shutUntil = performance.now() + 900; };
+addEventListener('keydown', e => { if (e.key.toLowerCase() === 'd') { const v = document.getElementById('depthView'); v.style.display = v.style.display === 'block' ? 'none' : 'block'; } });
+const redrawDepth = () => { depthTex.image = buildDepth(); depthTex.needsUpdate = true; };
+
+// ---------- loop ----------
+let nextBlink = performance.now() + 2500;
+function fit() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  const need = 2.35, th = Math.tan(camera.fov * Math.PI / 360);   // world units that must stay in view
+  camera.position.z = Math.max(need / 2 / th, need / 2 / (th * camera.aspect));
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', fit); fit();
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(), now = performance.now();
+  if (idle) { tx = Math.sin(t * .6) * .35; ty = Math.sin(t * .45 + 1) * .2; }   // gentle sway until the cursor shows up
+  cx += (tx - cx) * CFG.ease; cy += (ty - cy) * CFG.ease;
+  head.rotation.y = cx * CFG.turn.y; head.rotation.x = -cy * CFG.turn.x;
+  head.position.x = cx * .05; head.position.y = cy * .04;
+  mat.uniforms.uLight.value.set(cx * .8 + .25, cy * .8 + .5, 1);
+  mat.uniforms.uScale.value = CFG.depth; mat.uniforms.uK.value = CFG.light;
+
+  if (now > nextBlink) { eyes.forEach(E => E.blinkUntil = now + 120); nextBlink = now + 2800 + Math.random() * 3400; }
+  eyes.forEach(E => {
+    E.target = (now < E.shutUntil || now < (E.blinkUntil || 0)) ? .06 : 1;
+    E.open += (E.target - E.open) * .45;
+    E.grp.scale.y = E.open;
+    E.lid.material.opacity = E.open < .5 ? 1 : 0;
+    const dx = cx * CFG.gaze.x / 512, dy = cy * CFG.gaze.y * (cy < 0 ? .65 : 1) / 512;   // looking down keeps the iris under the upper lid
+    E.iris.position.x = E.iris.userData.home[0] + dx * (E === eyes[1] ? 1 : 1);
+    E.iris.position.y = E.iris.userData.home[1] + dy;
+  });
+  renderer.render(scene, camera);
+});
+window.Face3D = { head, eyes, CFG, redrawDepth, wink: i => wink(eyes[i]) };
+</script>
+</body>
+</html>

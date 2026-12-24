@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D head — glossy toy render</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+  body { background: linear-gradient(180deg, #2a1230 0%, #7d2352 22%, #d23f70 48%, #e8789b 68%, #efc4cf 88%, #f3dfe3 100%); }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .hint { position: fixed; left: 0; right: 0; bottom: 16px; text-align: center; color: #5a1631b0; font-size: 13px; letter-spacing: .04em; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hint">Move your cursor · click an eye to wink</div>
+
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ---------- tweak here ----------
+const CFG = {
+  skin: 0xf0b98c, blush: '229,112,95', hair: ['#5a3523', '#6d4229', '#7f4f31', '#93603b'],
+  turn: { y: 0.5, x: 0.32 },   // radians the head turns at full lean
+  gaze: 0.38,                  // extra radians the eyes turn beyond the head
+  ease: 0.08, gloss: 1
+};
+const RX = 1.0, RY = 1.4, RZ = 0.95, CY = 0.18;            // head ellipsoid (world units; face is ~2 wide)
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const gauss = (x, y, cx, cy, sx, sy, a) => a * Math.exp(-((x - cx) ** 2 / (2 * sx * sx) + (y - cy) ** 2 / (2 * sy * sy)));
+
+// facial relief added to the front of the head, as a function of (x, y)
+function relief(x, y) {
+  const ax = Math.abs(x);
+  return gauss(ax, y, 0, -.42, .15, .15, .2)            // nose bulb
+    + gauss(ax, y, 0, -.12, .1, .3, .05)                // nose bridge
+    + gauss(ax, y, .14, -.5, .08, .07, .08)             // nostril wings
+    + gauss(ax, y, 0, -.77, .3, .065, .09)              // upper lip
+    + gauss(ax, y, 0, -.91, .25, .075, .11)             // lower lip
+    + gauss(ax, y, 0, -1.1, .24, .16, .06)              // chin
+    + gauss(ax, y, .5, .36, .3, .07, .055)              // brow ridge
+    + gauss(ax, y, .6, -.52, .36, .3, .05)              // cheeks
+    - gauss(ax, y, .54, -.08, .28, .2, .06)             // eye sockets sink in
+    + gauss(ax, y, 0, .8, .6, .35, .03);                // forehead
+}
+function ellipsoidZ(x, y) { return RZ * Math.sqrt(Math.max(0, 1 - (x / RX) ** 2 - ((y - CY) / RY) ** 2)); }
+const zAt = (x, y) => ellipsoidZ(x, y) + relief(x, y);
+
+// ---------- renderer ----------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.75;
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
+const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-2.5, 3.5, 5); scene.add(key);
+const fill = new THREE.DirectionalLight(0xff7fb0, 1.2); fill.position.set(4, -.5, 3); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffc0d8, 2.2); rim.position.set(2, 3, -4); scene.add(rim);
+
+// ---------- face paint (front-projected texture: eyes' openings, liner, brows, freckles, lips) ----------
+const PX = 200, S = 1024;                                  // canvas px per world unit
+const X = x => S / 2 + x * PX, Y = y => S / 2 - y * PX;
+const detail = document.createElement('canvas'); detail.width = detail.height = S;
+const maskC = document.createElement('canvas'); maskC.width = maskC.height = S;
+(function paint() {
+  const g = detail.getContext('2d'), m = maskC.getContext('2d');
+  m.fillStyle = '#000'; m.fillRect(0, 0, S, S);
+  g.lineCap = g.lineJoin = 'round';
+  const rnd = (() => { let s = 5; return () => (s = s * 16807 % 2147483647) / 2147483647; })();
+  const blob = (x, y, rx, ry, col, a0) => { g.save(); g.translate(X(x), Y(y)); g.scale(rx * PX, ry * PX); const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, `rgba(${col},${a0})`); r.addColorStop(1, `rgba(${col},0)`); g.fillStyle = r; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
+  // eye outline: almond with an upturned outer corner. s shrinks it around the eye centre (for the see-through opening)
+  const eyePath = (c, sx, s = 1) => { const P = (px, py) => [X(sx * (-.54 + (px + .54) * s)), Y(-.08 + (py + .08) * s)]; c.beginPath(); c.moveTo(...P(-.86, .02)); c.bezierCurveTo(...P(-.7, .3), ...P(-.34, .27), ...P(-.2, -.18)); c.bezierCurveTo(...P(-.3, -.42), ...P(-.74, -.32), ...P(-.86, .02)); c.closePath(); };
+  [-1, 1].forEach(sx => {
+    const ex = sx * -.54;                                 // eye centre (sx=-1 → x=+.54 ... mirrored below)
+    // note: painted for both sides by mirroring x
+  });
+  // cheeks, freckles
+  [-1, 1].forEach(sx => blob(sx * .62, -.5, .42, .36, CFG.blush, .6));
+  for (let i = 0; i < 150; i++) {
+    const x = (rnd() * 2 - 1) * .85, y = -.55 + rnd() * .62;
+    if ((Math.abs(x) > .22 && y > -.34 && Math.abs(x) < .9 && y > -.36 && y < .3 && Math.abs(x) > .2 && Math.abs(x) < .9 && y > -.36) && (Math.abs(x) - .54) ** 2 / .1 + (y + .08) ** 2 / .09 < 1) continue;
+    if (y > -.3 && Math.abs(x) > .2) continue;
+    g.fillStyle = `rgba(190,95,55,${.55 + rnd() * .35})`; g.beginPath(); g.arc(X(x), Y(y), (1.2 + rnd() * 1.8), 0, 7); g.fill();
+  }
+  for (let i = 0; i < 40; i++) { const x = (rnd() * 2 - 1) * .1, y = -.05 + rnd() * .3; g.fillStyle = 'rgba(190,95,55,.7)'; g.beginPath(); g.arc(X(x), Y(y), 1.2 + rnd() * 1.4, 0, 7); g.fill(); }
+  [-1, 1].forEach(sx => {
+    // gold eyeshadow + soft highlight
+    blob(sx * .62, .27, .42, .17, '240,176,80', .8); blob(sx * .6, .31, .28, .08, '255,236,170', .75);
+    // brow
+    g.strokeStyle = '#2f1b12'; g.lineWidth = .1 * PX; g.beginPath(); g.moveTo(X(sx * .2), Y(.4)); g.quadraticCurveTo(X(sx * .52), Y(.55), X(sx * .9), Y(.4)); g.stroke();
+    g.lineWidth = .065 * PX; g.beginPath(); g.moveTo(X(sx * .26), Y(.405)); g.quadraticCurveTo(X(sx * .52), Y(.51), X(sx * .86), Y(.4)); g.stroke();
+    // opening (mask) and liner
+    const mir = c => { c.save(); if (sx < 0) { c.translate(S, 0); c.scale(-1, 1); } };
+    mir(m); m.fillStyle = '#fff'; eyePath(m, 1, .74); m.fill(); m.restore();
+    mir(g);
+    g.strokeStyle = '#0b0707'; g.lineWidth = .075 * PX; eyePath(g, 1, .84); g.stroke();
+    g.fillStyle = '#0b0707'; g.beginPath(); g.moveTo(X(-.84), Y(.0)); g.quadraticCurveTo(X(-.98), Y(.1), X(-1.12), Y(.27)); g.quadraticCurveTo(X(-.9), Y(.23), X(-.66), Y(.22)); g.closePath(); g.fill();
+    g.lineWidth = .02 * PX; g.strokeStyle = '#0b0707'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(X(-.35 - i * .11), Y(-.3 - Math.sin(i) * .02)); g.lineTo(X(-.3 - i * .12), Y(-.37)); g.stroke(); }
+    g.restore();
+  });
+  // mouth: smile line, lips, gloss
+  g.strokeStyle = '#6a2236'; g.lineWidth = .02 * PX; g.beginPath(); g.moveTo(X(-.36), Y(-.78)); g.quadraticCurveTo(X(0), Y(-.9), X(.36), Y(-.78)); g.stroke();
+  g.fillStyle = '#a5405d'; g.beginPath(); g.moveTo(X(-.3), Y(-.79)); g.bezierCurveTo(X(-.18), Y(-.7), X(-.05), Y(-.72), X(0), Y(-.75)); g.bezierCurveTo(X(.05), Y(-.72), X(.18), Y(-.7), X(.3), Y(-.79)); g.bezierCurveTo(X(.2), Y(-.84), X(-.2), Y(-.84), X(-.3), Y(-.79)); g.fill();
+  g.fillStyle = '#b9506c'; g.beginPath(); g.moveTo(X(-.3), Y(-.79)); g.bezierCurveTo(X(-.2), Y(-.84), X(.2), Y(-.84), X(.3), Y(-.79)); g.bezierCurveTo(X(.2), Y(-.98), X(-.2), Y(-.98), X(-.3), Y(-.79)); g.fill();
+  g.fillStyle = 'rgba(255,225,230,.55)'; g.beginPath(); g.ellipse(X(-.04), Y(-.9), .1 * PX, .022 * PX, 0, 0, 7); g.fill();
+  // nostrils + nose tip blush
+  blob(0, -.46, .14, .1, '225,120,100', .25);
+  g.strokeStyle = 'rgba(120,50,30,.8)'; g.lineWidth = .022 * PX; [-1, 1].forEach(sx => { g.beginPath(); g.arc(X(sx * .1), Y(-.53), .045 * PX, 3.4, 5.6); g.stroke(); });
+})();
+const detailTex = new THREE.CanvasTexture(detail), maskTex = new THREE.CanvasTexture(maskC);
+detailTex.colorSpace = THREE.SRGBColorSpace; detailTex.anisotropy = 8;
+
+// ---------- the head ----------
+const head = new THREE.Group(); scene.add(head);
+function headGeometry(grow, withRelief, seg) {
+  const geo = new THREE.SphereGeometry(1, seg, seg), p = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    let x = v.x * (RX + grow), y = CY + v.y * (RY + grow), z = v.z * (RZ + grow);
+    const t = Math.min(1, Math.max(0, (-.2 - y) / 1.05)), k = 1 - .4 * Math.pow(t, 1.5);
+    x *= k; z *= 1 - .3 * t;
+    if (withRelief && v.z > 0) z += relief(x, y) * sstep(0, .35, v.z);
+    p.setXYZ(i, x, y, z);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+const skinMat = new THREE.MeshPhysicalMaterial({ color: CFG.skin, roughness: .36, clearcoat: .75, clearcoatRoughness: .22, sheen: .45, sheenColor: new THREE.Color(0xff9a82), sheenRoughness: .45 });
+skinMat.onBeforeCompile = sh => {
+  sh.uniforms.uDetail = { value: detailTex }; sh.uniforms.uMask = { value: maskTex };
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP = position;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP; uniform sampler2D uDetail; uniform sampler2D uMask;')
+    .replace('#include <map_fragment>', `#include <map_fragment>
+      vec2 fuv = vec2(vOP.x / 5.12 + .5, vOP.y / 5.12 + .5);
+      float fr = smoothstep(.0, .22, vOP.z);
+      if (fr > .5 && texture2D(uMask, fuv).r > .5) discard;
+      vec4 dt = texture2D(uDetail, fuv);
+      diffuseColor.rgb = mix(diffuseColor.rgb, dt.rgb, dt.a * fr);`);
+};
+const face = new THREE.Mesh(headGeometry(0, true, 300), skinMat); head.add(face);
+
+// ears + pearl studs
+const earGeo = new THREE.SphereGeometry(1, 48, 32), earMat = new THREE.MeshPhysicalMaterial({ color: 0xe9ad7e, roughness: .36, clearcoat: .75, clearcoatRoughness: .22 });
+[-1, 1].forEach(s => {
+  const ear = new THREE.Mesh(earGeo, earMat); ear.scale.set(.1, .4, .27); ear.position.set(s * 1.04, -.08, -.12); ear.rotation.set(0, 0, s * -.12); head.add(ear);
+  const inner = new THREE.Mesh(earGeo, new THREE.MeshPhysicalMaterial({ color: 0xd99366, roughness: .4, clearcoat: .5 })); inner.scale.set(.06, .24, .15); inner.position.set(s * 1.1, -.08, -.1); head.add(inner);
+  const pearl = new THREE.Mesh(new THREE.SphereGeometry(.075, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xfff6ee, roughness: .12, clearcoat: 1, sheen: 1 })); pearl.position.set(s * 1.1, -.5, -.08); head.add(pearl);
+});
+
+// ---------- eyes: ball + big glossy iris + eyelid, sitting just behind the painted openings ----------
+const eyes = [];
+[-1, 1].forEach(s => {
+  const ex = s * .54, ey = -.08, zs = zAt(ex, ey);
+  const e = 1e-3, n = new THREE.Vector3(-(zAt(ex + e, ey) - zAt(ex - e, ey)) / (2 * e), -(zAt(ex, ey + e) - zAt(ex, ey - e)) / (2 * e), 1).normalize();
+  const rig = new THREE.Group(); rig.position.set(ex, ey, zs);
+  rig.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+  const ball = new THREE.Group(); ball.position.z = -.15; ball.scale.set(.4, .33, .2); rig.add(ball);
+  const white = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .18, clearcoat: 1 })); ball.add(white);
+  const gaze = new THREE.Group(); ball.add(gaze);
+  const capGeo = new THREE.SphereGeometry(1.004, 48, 24, 0, Math.PI * 2, 0, .74); capGeo.rotateX(Math.PI / 2);
+  const iris = new THREE.Mesh(capGeo, new THREE.MeshPhysicalMaterial({ color: 0x050405, roughness: .06, clearcoat: 1, clearcoatRoughness: .03 })); gaze.add(iris);
+  const catch1 = new THREE.Mesh(new THREE.SphereGeometry(.09, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff })); catch1.position.set(-.3, .36, .9); catch1.scale.set(1, 1, .25); gaze.add(catch1);
+  const catch2 = catch1.clone(); catch2.scale.set(.5, .5, .15); catch2.position.set(.28, -.3, .93); gaze.add(catch2);
+  // upper lid: a skin-coloured half shell that swings down over the eye
+  const lidGeo = new THREE.SphereGeometry(1.06, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2); lidGeo.rotateX(Math.PI / 2);
+  const lid = new THREE.Mesh(lidGeo, new THREE.MeshPhysicalMaterial({ color: CFG.skin, roughness: .36, clearcoat: .75, clearcoatRoughness: .22, side: THREE.DoubleSide })); lid.rotation.x = -Math.PI; ball.add(lid);
+  head.add(rig);
+  eyes.push({ s, ex, ey, ball, gaze, lid, open: 1, shutUntil: 0, blinkUntil: 0 });
+});
+
+// ---------- hair: a dark shell + hundreds of sculpted, glossy strands ----------
+const hairMats = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: .5, clearcoat: .45, clearcoatRoughness: .3, sheen: .3, sheenColor: new THREE.Color(0xc58a5a) });
+const hl = x => { const a = Math.abs(x); return a >= .9 ? .5 : 1.0 - .5 * Math.pow(a / .9, 1.8); };
+const inHair = (x, y, z) => z > .25 ? y > Math.max(hl(x), .42) : (y > .42 || (z < -.4 && y > -.2));
+
+// under-shell, clipped per-pixel by the same hairline rule so the edge is smooth
+(() => {
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0x4a2c1c, roughness: .42, clearcoat: .7, side: THREE.DoubleSide });
+  mat.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vOP;
+      float hlf(float x){ float a = abs(x); return a >= .9 ? .5 : 1.0 - .5 * pow(a / .9, 1.8); }`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+      bool hair = vOP.z > .25 ? vOP.y > max(hlf(vOP.x), .42) : (vOP.y > .42 || (vOP.z < -.4 && vOP.y > -.2));
+      if (!hair) discard;`);
+  };
+  head.add(new THREE.Mesh(headGeometry(.035, false, 160), mat));
+})();
+
+function tube(pts, radii, seg, color, out) {
+  const n = pts.length, T = [], base = out.pos.length / 3;
+  for (let i = 0; i < n; i++) T.push(pts[Math.min(n - 1, i + 1)].clone().sub(pts[Math.max(0, i - 1)]).normalize());
+  let N = new THREE.Vector3(0, 0, 1); if (Math.abs(N.dot(T[0])) > .9) N.set(1, 0, 0);
+  N.sub(T[0].clone().multiplyScalar(N.dot(T[0]))).normalize();
+  for (let i = 0; i < n; i++) {
+    if (i) N.sub(T[i].clone().multiplyScalar(N.dot(T[i]))).normalize();
+    const B = new THREE.Vector3().crossVectors(T[i], N);
+    for (let j = 0; j < seg; j++) {
+      const a = j / seg * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      const nx = N.x * c + B.x * s, ny = N.y * c + B.y * s, nz = N.z * c + B.z * s;
+      out.pos.push(pts[i].x + nx * radii[i], pts[i].y + ny * radii[i], pts[i].z + nz * radii[i]); out.nor.push(nx, ny, nz); out.col.push(color.r, color.g, color.b);
+    }
+  }
+  for (let i = 0; i < n - 1; i++) for (let j = 0; j < seg; j++) {
+    const a = base + i * seg + j, b = base + i * seg + (j + 1) % seg, c = base + (i + 1) * seg + j, d = base + (i + 1) * seg + (j + 1) % seg;
+    out.idx.push(a, c, b, b, c, d);
+  }
+}
+(() => {
+  let sd = 3; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const out = { pos: [], nor: [], col: [], idx: [] }, pal = CFG.hair.map(c => new THREE.Color(c));
+  const HR = 1.045;                                          // strands sit a hair above the skull
+  [-1, 1].forEach(side => {
+    // 1) strands from the centre part, over the skull
+    for (let k = 0; k <= 64; k++) {
+      if (k < 24 && k % 2) continue;
+      const z = -.97 + k / 64 * 1.66, ek = z < -.4;
+      const pts = [], rad = [], rz = RZ * HR, rx = RX * HR, ry = RY * HR;
+      const q = Math.sqrt(Math.max(.001, 1 - (z / rz) ** 2));
+      const waveA = .012 + rnd() * .006, ph = rnd() * 6;
+      let stopped = false;
+      const maxA = ek ? 1.75 : 1.5;
+      for (let i = 0; i <= 40; i++) {
+        const al = i / 40 * maxA, wob = Math.sin(al * 9 + k * .7 + ph) * waveA;
+        let x = side * rx * q * Math.sin(al) * (1 + wob), y = CY + ry * q * Math.cos(al) * (1 + wob * .5), zz = z + Math.sin(al * 5 + k) * .012;
+        if (!inHair(x, y, zz) && i > 1) { stopped = true; if (!ek) break; }
+        if (!ek && !inHair(x, y, zz)) break;
+        if (ek && y < .1) break;
+        pts.push(new THREE.Vector3(x, y, zz)); rad.push(.06 * (i < 3 ? .75 + i * .08 : 1));
+      }
+      if (pts.length < 4) continue;
+      for (let i = 0; i < rad.length; i++) { const f = i / (rad.length - 1); rad[i] *= f > .82 && !ek ? 1 - (f - .82) / .18 * .85 : 1; }
+      if (!(ek)) tube(pts, rad, 6, pal[(rnd() * pal.length) | 0].clone().multiplyScalar(.85 + rnd() * .3), out);
+      else {
+        // 2) the long wavy locks hanging behind the ears: continue this strand down and outward
+        const p0 = pts[pts.length - 1].clone(), u = rnd(), xe = .5 + 1.2 * u, ze = -.85 + rnd() * .9, ye = -1.95 + rnd() * .22;
+        const lp = pts.slice(), lr = rad.slice(), N = 46;
+        for (let i = 1; i <= N; i++) {
+          const t = i / N, e = 1 - Math.pow(1 - t, 1.6);
+          const xx = side * (Math.abs(p0.x) + (xe - Math.abs(p0.x)) * e + Math.sin(t * 9 + k * .35) * (.07 + .06 * t)), yy = p0.y + (ye - p0.y) * t, zzz = p0.z + (ze - p0.z) * e + Math.cos(t * 8 + k * .3) * .06 * t;
+          lp.push(new THREE.Vector3(xx, yy, zzz)); lr.push(.14 * (1 - Math.pow(t, 3) * .85));
+        }
+        tube(lp, lr, 6, pal[(rnd() * pal.length) | 0].clone().multiplyScalar(.85 + rnd() * .3), out);
+      }
+    }
+    // 3) extra locks to thicken the curtain on each side
+    for (let k = 0; k < 30; k++) {
+      const z0 = -.35 - rnd() * .55, rx = RX * HR, q = Math.sqrt(1 - (z0 / (RZ * HR)) ** 2);
+      const x0 = side * rx * q * .98, y0 = .05 + rnd() * .3;
+      const u = rnd(), xe = .35 + 1.35 * u, ze = -.9 + rnd() * .95, ye = -1.9 + rnd() * .3, ph = rnd() * 6;
+      const lp = [], lr = [], N = 44;
+      for (let i = 0; i <= N; i++) {
+        const t = i / N, e = 1 - Math.pow(1 - t, 1.5);
+        lp.push(new THREE.Vector3(side * (Math.abs(x0) + (xe - Math.abs(x0)) * e + Math.sin(t * 9 + ph) * (.06 + .07 * t)), y0 + (ye - y0) * t, z0 + (ze - z0) * e + Math.cos(t * 8 + ph) * .06 * t));
+        lr.push(.15 * (1 - Math.pow(t, 3) * .88));
+      }
+      tube(lp, lr, 6, pal[(rnd() * pal.length) | 0].clone().multiplyScalar(.85 + rnd() * .3), out);
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(out.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(out.nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(out.col, 3));
+  g.setIndex(out.idx); head.add(new THREE.Mesh(g, hairMats));
+})();
+
+// ---------- interaction ----------
+let tx = 0, ty = 0, cx = 0, cy = 0, idle = true;
+addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = -(e.clientY / innerHeight * 2 - 1); idle = false; }, { passive: true });
+document.addEventListener('pointerleave', () => { tx = ty = 0; });
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+addEventListener('pointerdown', e => {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); ray.setFromCamera(ndc, camera);
+  const pt = new THREE.Vector3(); if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1).applyQuaternion(head.quaternion), -new THREE.Vector3(0, 0, .75).applyQuaternion(head.quaternion).z), pt)) return;
+  head.worldToLocal(pt); eyes.forEach(E => { if (Math.hypot(pt.x - E.ex, pt.y - E.ey) < .35) E.shutUntil = performance.now() + 900; });
+});
+
+function fit() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  const th = Math.tan(camera.fov * Math.PI / 360), needH = 4.6, needW = 3.8;
+  camera.position.set(0, -.1, Math.max(needH / 2 / th, needW / 2 / (th * camera.aspect))); camera.updateProjectionMatrix();
+}
+addEventListener('resize', fit); fit();
+
+let nextBlink = performance.now() + 2500;
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(), now = performance.now();
+  if (idle) { tx = Math.sin(t * .6) * .35; ty = Math.sin(t * .45 + 1) * .2; }
+  cx += (tx - cx) * CFG.ease; cy += (ty - cy) * CFG.ease;
+  head.rotation.y = cx * CFG.turn.y; head.rotation.x = -cy * CFG.turn.x;
+  head.position.y = Math.sin(t * 1.2) * .035 + .05;           // the floating-head bob
+  key.position.x = -2.5 + cx * 1.5;
+  if (now > nextBlink) { eyes.forEach(E => E.blinkUntil = now + 130); nextBlink = now + 2800 + Math.random() * 3400; }
+  eyes.forEach(E => {
+    const closed = now < E.shutUntil || now < E.blinkUntil;
+    E.open += ((closed ? 0 : 1) - E.open) * .5;
+    E.lid.rotation.x = -Math.PI * Math.min(1, E.open * 1.05);
+    E.gaze.rotation.y = cx * CFG.gaze - E.s * .0; E.gaze.rotation.x = -cy * CFG.gaze * .8;
+  });
+  renderer.render(scene, camera);
+});
+window.Head3D = { CFG, head, eyes, camera };
+</script>
+</body>
+</html>

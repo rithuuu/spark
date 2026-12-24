@@ -1,0 +1,50 @@
+{
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "layers": [
+    {
+      "file": "01_face_hair_base_inpainted.png",
+      "role": "Underlying face and hair plate; eye regions are inpainted."
+    },
+    {
+      "file": "02_left_eye_socket_liner_no_pupil.png",
+      "role": "Left eye white/liner artwork; animate as eye group."
+    },
+    {
+      "file": "03_right_eye_socket_liner_no_pupil.png",
+      "role": "Right eye white/liner artwork; animate as eye group."
+    },
+    {
+      "file": "04_left_pupil.png",
+      "role": "Left pupil/iris cutout; translate subtly within the eye."
+    },
+    {
+      "file": "05_right_pupil.png",
+      "role": "Right pupil/iris cutout; translate subtly within the eye."
+    },
+    {
+      "file": "06_left_closed_eyelid_overlay.png",
+      "role": "Approximate closed-eye overlay for blink; show briefly over left eye."
+    },
+    {
+      "file": "07_right_closed_eyelid_overlay.png",
+      "role": "Approximate closed-eye overlay for blink; show briefly over right eye."
+    },
+    {
+      "file": "08_original_reference.png",
+      "role": "Unmodified source image."
+    },
+    {
+      "file": "09_reconstructed_preview.png",
+      "role": "Preview composite of separated open-eye layers."
+    }
+  ],
+  "notes": [
+    "All layers retain the original 1024x1024 canvas coordinates for easy registration.",
+    "Eye and pupil cutouts are approximate masks, not artist-authored vector/3D geometry.",
+    "The inpainted face plate may need retouching around the eye sockets before large rotations.",
+    "For true 3D head rotation, use a rigged 3D model; these layers are best for 2.5D/parallax and facial animation."
+  ]
+}

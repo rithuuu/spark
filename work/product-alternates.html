@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alternate products for orders that can't wait — Rithika Rajesh</title>
+  <meta name="description" content="When an item was out of stock or promised to another order, the whole sales or purchase order had to wait. I designed an item substitution flow, so businesses can swap in an approved alternative product to keep orders moving.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/atelier.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="../indie.css?v=20261224g">
+  <link rel="stylesheet" href="../case.css?v=20261224g">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-nav topbar">
+  <a class="brand" href="../index.html">Rithika</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="../index.html#contact" class="btn cream">Let's talk</a>
+  </nav>
+</header>
+
+<main class="case">
+  <header class="chero wrap">
+    <div class="chero-main">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="eyebrow">Case study · Zoho Inventory &amp; Zoho ERP · In development · NDA</p>
+      <h1>Alternate products for orders that can't wait</h1>
+      <p class="lede">When an item was out of stock or promised to another order, the whole sales or purchase order had to wait. I designed an item substitution flow, so businesses can swap in an approved alternative product to keep orders moving.</p>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <div class="case-face" data-face="pen" role="img" aria-label="Rithika holding a fountain pen"><canvas width="360" height="360" aria-hidden="true"></canvas></div>
+      <p class="glance-k">At a glance</p>
+      <dl class="facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>3–5 months</dd></div><div><dt>Worked with</dt><dd>Developers and UI designers</dd></div><div><dt>Platform</dt><dd>Web · Zoho Inventory &amp; Zoho ERP</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Tools</dt><dd>Coded prototype, Zoho ERP design system</dd></div></dl>
+    </aside>
+    <div class="stats"><div class="stat"><b>2</b><span>flows, sales and purchase, shaped by an enterprise requirement</span></div><div class="stat"><b>3</b><span>moments a substitute can step in: selling, ordering and receiving</span></div><div class="stat"><b>1 design</b><span>for two products, Zoho Inventory and Zoho ERP</span></div></div>
+  </header>
+
+  <div class="wrap read">
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-k">Contents</p>
+      <ol>
+        <li><a href="#s01"><b>01</b> Context</a></li>
+        <li><a href="#s02"><b>02</b> The problem</a></li>
+        <li><a href="#s03"><b>03</b> Requirements</a></li>
+        <li><a href="#s04"><b>04</b> Workflow</a></li>
+        <li><a href="#s05"><b>05</b> Decision 1</a></li>
+        <li><a href="#s06"><b>06</b> Decision 2</a></li>
+        <li><a href="#s07"><b>07</b> Decision 3</a></li>
+        <li><a class="own" href="#s08"><b>08</b> What I owned</a></li>
+      </ol>
+      <i class="toc-bar" aria-hidden="true"></i>
+    </nav>
+    <div class="secs">
+    <section class="sec reveal" aria-labelledby="s01">
+      <p class="lab"><b>01</b><span>Context</span></p>
+      <div class="body"><h2 id="s01">Big businesses run on ship dates</h2><p>Large businesses push a steady stream of sales and purchase orders, each promised by a date. When one item isn't available, the whole order can stall.</p><p>The need came from an enterprise requirement, and it became a feature for both Zoho Inventory and Zoho ERP.</p><p class="note">This feature is in development and under NDA, so this page covers the thinking and the flows, without real screens or business rules.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s02">
+      <p class="lab"><b>02</b><span>The problem</span></p>
+      <div class="body"><h2 id="s02">The item isn't there, so the order waits</h2><p>An item can be unavailable for two reasons: it's out of stock, or its stock is already promised to another order. Until now, businesses had two options, and neither was great:</p><ul class="list"><li><b>Move stock by hand:</b> shift stock in from another warehouse to cover the order</li><li><b>Wait:</b> hold the order until the item is back</li></ul><p>Both cost time, and waiting means a late order, even when a perfectly good alternative is sitting on the shelf.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s03">
+      <p class="lab"><b>03</b><span>Requirements</span></p>
+      <div class="body"><h2 id="s03">Let a substitute step in, both ways</h2><h3>In purchase</h3><p>Accept a substitute of the same value when the item ordered from a vendor isn't available.</p><h3>In sales</h3><p>Sell a substitute when the item a customer asked for isn't available.</p><h3>Approved in advance</h3><p>Substitutes aren't picked on the spot. Each item has its own approved list, set up ahead of time, so every swap is one the business has already agreed to.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s04">
+      <p class="lab"><b>04</b><span>Workflow</span></p>
+      <div class="body"><h2 id="s04">Where a substitute steps in</h2><p>The feature lives inside steps people already take, not on a new screen. We designed the purchase flow first, and the sales flow is in design now.</p><h3>Creating a purchase order</h3><p>Each item is checked as the order is built. If one isn't available, it's flagged on the spot, with its substitutes suggested.</p><h3>Receiving goods</h3><p>Sometimes a vendor sends a substitute instead. At receiving, the product spots the swap, so whoever checks in the stock doesn't have to work it out alone.</p><h3>Creating a sales order <span style="color:var(--accent);font-weight:400">· in design</span></h3><p>The same check on the sales side: unavailable items are flagged as the order is created, with substitutes suggested.</p><figure class="fig"><img src="../assets/work/alternates-workflow.svg" width="1600" height="1000" loading="lazy" decoding="async" alt="Three flows. Sales and purchase orders: the requested item isn&#x27;t available, the business&#x27;s rules decide whether to swap, suggest or flag, and the order goes out on time. While receiving: a substitute arrives, the product spots it, and stock keeps moving."><figcaption>The three moments a substitute can step in: creating a sales order, creating a purchase order, and receiving goods.</figcaption></figure></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s05">
+      <p class="lab"><b>05</b><span>Decision 1</span></p>
+      <div class="body"><h2 id="s05">The business's rules decide, not a pop-up</h2><p>Enterprise orders can run to many lines. A pop-up for every unavailable item would turn a quick order into a chore.</p><p>So the behaviour follows settings the business chooses: swap in a substitute automatically, suggest a few to pick from, or just flag the item. People are only interrupted when their own business has decided it matters.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s06">
+      <p class="lab"><b>06</b><span>Decision 2</span></p>
+      <div class="body"><h2 id="s06">Make a swap obvious at receiving</h2><p>Receiving is quick, physical work: someone checks boxes against an order. A substitute can slip through unnoticed, or get treated as a mistake.</p><p>So the product does the noticing. It spots the substitution as the goods come in and makes it clear to the person checking them, so stock keeps moving.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s07">
+      <p class="lab"><b>07</b><span>Decision 3</span></p>
+      <div class="body"><h2 id="s07">One design for two products, prototyped in code</h2><p>It had to work in both Zoho Inventory and Zoho ERP, so I built it on the Zoho ERP design system and the same patterns carry across both.</p><p>Instead of static mockups, I built a working, coded prototype. The developers, the UI designers and I could click through real flows, edge cases included, and agree on what to ship.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s08">
+      <p class="lab"><b>08</b><span>What I owned</span></p>
+      <div class="body"><h2 id="s08">What I owned</h2><p>Beyond the screens, three parts of this were mine.</p><h3>Where the feature lives</h3><p>I decided where substitutes show up, and where they don't:</p><ul class="list"><li>The check sits inside order creation and receiving, where people already work, not on a separate screen or report</li><li>Where substitutes are set up on each item</li><li>Where the business sets its rules to swap, suggest or flag</li></ul><h3>The messy edge cases</h3><p>A substitute only helps if it holds up in real life. The design handles cases like these:</p><ul class="list"><li>The substitute is unavailable too</li><li>Only part of the quantity is in stock, so an order needs some of each item</li><li>An item has several substitutes, and one has to come first</li><li>A vendor sends a substitute that isn't on the approved list</li><li>An order spans more than one warehouse</li></ul><h3>Shaping it in the open</h3><p>I've been walking stakeholders through the purchase flow as it takes shape. Each walkthrough shows what works in practice and what needs another pass, and they're why substitutes are now coming to sales orders too.</p><blockquote>Showing working flows to the people who'll use them turned a purchase feature into one for both sides of the business.</blockquote></div>
+    </section>
+    </div>
+  </div>
+
+  <a class="next wrap" href="us-sales-tax-filing.html">
+    <span class="k">Next project</span>
+    <span class="t">Filing US sales tax without leaving the books <i aria-hidden="true">→</i></span>
+  </a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rithika Rajesh · Designed with care in Chennai</span>
+    <span><a href="../index.html#work">All work</a><a href="https://www.linkedin.com/in/rithika-rajesh/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/rajeshrithika" target="_blank" rel="noopener">Behance ↗</a></span>
+  </div>
+</footer>
+<script src="../case.js?v=20261224g"></script>
+<script src="../case-guide.js?v=20261224g"></script>
+<script src="../face-blink.js?v=20261224g"></script>
+</body>
+</html>

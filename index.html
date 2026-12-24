@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rithika Rajesh — Product Designer</title>
+  <meta name="description" content="Rithika Rajesh is a Product Designer in Chennai designing 0→1 flows, compliance UX and onboarding for B2B and B2C products.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/atelier.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="indie.css?v=20261225c">
+<style>html.intro-on,html.intro-on body{overflow:hidden!important;height:100svh}html.intro-on .site-nav,html.intro-on main>:not(.intro),html.intro-on footer{display:none!important}</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="blackpoint" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.12" intercept="-.1"/><feFuncG type="linear" slope="1.12" intercept="-.1"/><feFuncB type="linear" slope="1.12" intercept="-.1"/></feComponentTransfer></filter>
+  <symbol id="spk" viewBox="-7.5 -10.5 15 21" overflow="visible"><path d="M0 -10 Q1 -2 6.5 0 Q1 2 0 10 Q-1 2 -6.5 0 Q-1 -2 0 -10Z" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script>(() => {   // the intro plays first, and when it ends the page lands on the second fold. Only "All work" from a case study skips it and goes straight to that section.
+  const nav = performance.getEntriesByType('navigation')[0], reload = nav && nav.type === 'reload';
+  const fromCase = location.hash.length > 1 && /\/work\/[^/]+\.html/.test(document.referrer) && !reload;
+  if (fromCase) return;
+  document.documentElement.classList.add('intro-on');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // a reload never brings back an old scroll position underneath the intro
+})();</script>
+
+<header class="site-nav" id="top">
+  <a class="brand" href="#top">Rithika</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="#contact" class="btn cream">Let's talk</a>
+  </nav>
+</header>
+
+<main>
+  <!-- INTRO: the portrait and the wink; the gold sparkle leads into the portfolio -->
+  <section class="hero intro" id="intro" aria-label="Portrait">
+    <!-- the first fold's two instructions: the stickers can be peeled and moved, and a scroll (or this button: site-intro.js) opens the portfolio -->
+    <!-- browsers only allow sound after a click, so the wink's sparkle sound has its own switch (wink-sfx.js) -->
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+      <svg class="st-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="st-cone" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="st-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="st-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      <span class="st-label">Sound off</span>
+    </button>
+    <div class="intro-hint">
+      <span class="ih-peel">Peel a sticker, stick it anywhere</span>
+      <button class="intro-enter" type="button" aria-label="Enter the portfolio"><span class="ih-mouse">Scroll</span><span class="ih-touch">Swipe up</span> to enter <span aria-hidden="true">↓</span></button>
+    </div>
+    <p class="hero-type"><span class="top">I design <em>“the what”,</em><br>“the why”, <em>“the so what”</em></span><span class="bot">of every element<br>in your product!</span></p>
+    <!-- hero-hi.js types these lines one after another with the Originkit Type Sequence (lines split by |, a new line by \n).
+         The hidden copy holds the biggest line, so its box stays put and the stickers keep clear of it. -->
+    <p class="hero-hi" aria-hidden="true"><span class="hero-hi-size">Product Designer</span><span class="hero-hi-type" id="heroHi" data-texts="Hi, I’m Rithika|Product Designer"></span></p>
+    <!-- six riso stickers (peel-place.js): each is an Originkit PeelSticker, scattered at random; peel one completely to pick it up and place it elsewhere -->
+    <div class="portrait" id="portrait">
+      <canvas class="portrait-gl" id="portraitGL" aria-hidden="true"></canvas>
+      <img class="portrait-img" src="avatar-3d.png" width="1024" height="1024" alt="Illustrated 3D portrait of Rithika: long wavy dark-brown hair, big dark eyes with winged liner and gold eyeshadow, freckles, pearl earrings and a small smile. She blinks now and then.">
+    </div>
+  </section>
+
+  <!-- HOME: where the gold leads -->
+  <section class="home" aria-labelledby="home-title">
+    <div class="home-main">
+    <h1 id="home-title" aria-label="I design “the what”, “the why”, “the so what” of every element in your product!"><span class="home-line">I design “the what”, “the why”,</span> <span class="home-line">“the so what” of every</span> <span class="home-line">element in your product!</span></h1>
+    </div>
+    <!-- her waving "hi", small at the bottom right; home-hi.js draws it and makes her blink like the hero portrait -->
+    <div class="home-hi hi-face" id="homeHi" role="img" aria-label="Illustrated portrait of Rithika smiling and waving hello">
+      <canvas width="600" height="600" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <!-- WORK -->
+
+  <section id="work" aria-labelledby="work-title">
+    <!-- the marquee bands (hero-bands.js) open this fold, above Selected work -->
+    <div class="bands-sec" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Products I've shaped for real people: 0→1 compliance flows, onboarding that adapts to each business, and even a sound.</p>
+      </div>
+      <div class="works" role="tablist" aria-label="Projects" aria-orientation="vertical">
+        <button class="work-tab" role="tab" id="tab-mtd" aria-controls="spot-mtd" aria-selected="true">
+          <span class="no">01</span>
+          <span class="t">Making Tax Digital for Income Tax</span>
+          <span class="meta">Zoho Books · UK · 2 years</span>
+        </button>
+        <div class="spot" role="tabpanel" id="spot-mtd" aria-labelledby="tab-mtd">
+            <p class="spot-stat"><b>0→1</b> a new tax law, designed from scratch</p>
+            <p class="spot-body">A government-mandated filing flow, built from a blank page, so UK sole traders can file their own taxes without an accountant.</p>
+            <ul class="chips"><li>0→1</li><li>UX Flows</li><li>Compliance UX</li><li>Product Positioning</li></ul>
+            <a href="work/mtd-income-tax.html" class="btn cream">Read case study <span aria-hidden="true">→</span></a>
+        </div>
+        <button class="work-tab" role="tab" id="tab-onb" aria-controls="spot-onb" aria-selected="false" tabindex="-1">
+          <span class="no">02</span>
+          <span class="t">Onboarding that adapts to every business</span>
+          <span class="meta">Zoho Inventory · 4 months</span>
+        </button>
+        <div class="spot" role="tabpanel" id="spot-onb" aria-labelledby="tab-onb" hidden>
+            <span class="wip">In development · NDA</span>
+            <p class="spot-stat"><b>6</b> business types, one onboarding</p>
+            <p class="spot-body">Trial users stalled early in getting started. I rebuilt it around six business types, with the next step one click away on every screen.</p>
+            <ul class="chips"><li>Onboarding</li><li>Activation</li><li>Progressive Disclosure</li></ul>
+            <a href="work/inventory-onboarding.html" class="btn cream">Read case study <span aria-hidden="true">→</span></a>
+        </div>
+        <button class="work-tab" role="tab" id="tab-sonic" aria-controls="spot-sonic" aria-selected="false" tabindex="-1">
+          <span class="no">03</span>
+          <span class="t">A sonic logo for a payment terminal</span>
+          <span class="meta">Zoho Payments · 1 week</span>
+        </button>
+        <div class="spot" role="tabpanel" id="spot-sonic" aria-labelledby="tab-sonic" hidden>
+            <span class="wip">Implementation in progress</span>
+            <p class="spot-stat"><b>5</b> soft piano notes</p>
+            <p class="win">Composed and produced solo in GarageBand</p>
+            <p class="spot-body">Five soft piano notes that rise, then settle: the sound the Zoho Payments Android terminal makes as it boots.</p>
+            <ul class="chips"><li>Sonic Branding</li><li>Audio UX</li><li>Brand Identity</li></ul>
+            <a href="work/sonic-logo.html" class="btn cream">Read case study <span aria-hidden="true">→</span></a>
+        </div>
+        <button class="work-tab" role="tab" id="tab-alt" aria-controls="spot-alt" aria-selected="false" tabindex="-1">
+          <span class="no">04</span>
+          <span class="t">Alternate products for orders that can't wait</span>
+          <span class="meta">Zoho Inventory &amp; Zoho ERP · 3–5 months</span>
+        </button>
+        <div class="spot" role="tabpanel" id="spot-alt" aria-labelledby="tab-alt" hidden>
+            <span class="wip">In development · NDA</span>
+            <p class="spot-stat"><b>2</b> flows, sales and purchase, built to an enterprise requirement</p>
+            <p class="spot-body">When an item was out of stock or promised elsewhere, the whole order had to wait. I designed an item substitution flow, so businesses can swap in an approved alternative product to keep orders moving.</p>
+            <ul class="chips"><li>Enterprise UX</li><li>Order Fulfilment</li><li>Coded Prototype</li></ul>
+            <a href="work/product-alternates.html" class="btn cream">Read case study <span aria-hidden="true">→</span></a>
+        </div>
+        <button class="work-tab" role="tab" id="tab-tax" aria-controls="spot-tax" aria-selected="false" tabindex="-1">
+          <span class="no">05</span>
+          <span class="t">Filing US sales tax without leaving the books</span>
+          <span class="meta">Zoho Books · USA · 6 months</span>
+        </button>
+        <div class="spot" role="tabpanel" id="spot-tax" aria-labelledby="tab-tax" hidden>
+            <span class="wip">In development · NDA</span>
+            <p class="spot-stat"><b>1</b> place to prepare, file and track sales tax</p>
+            <p class="spot-body">Filing US sales tax meant leaving Zoho Books for government portals. I'm designing a flow to review and file returns from inside the product.</p>
+            <ul class="chips"><li>Compliance UX</li><li>Integrations</li><li>Error States</li></ul>
+            <a href="work/us-sales-tax-filing.html" class="btn cream">Read case study <span aria-hidden="true">→</span></a>
+        </div>
+        <button class="work-tab" role="tab" id="tab-new" aria-controls="spot-new" aria-selected="false" tabindex="-1">
+          <span class="no">06</span>
+          <span class="t">Something new, coming soon.</span>
+          <span class="meta">Personal · In progress</span>
+        </button>
+        <div class="spot" role="tabpanel" id="spot-new" aria-labelledby="tab-new" hidden>
+            <p class="spot-stat"><b>Launching</b> in March</p>
+            <p class="spot-body">I've started working on a personal project of my own. It's still in progress, and I'll share the full story here once it launches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="head"><h2 id="about-title">About me</h2></div>
+      <!-- A statement line, two short notes, then her off-screen life as a strip of five taped snapshots (Film strip, Superdesign).
+           To swap a photo, change its <img> src in .strip (any size; it is cropped to a square). -->
+      <p class="about-lead">I've spent 3+ years designing products, and my favourite part is thinking from <em>other people's shoes</em>.</p>
+      <p class="about-cta"><a href="assets/resume.pdf" class="btn cream" target="_blank" rel="noopener">Download résumé <span aria-hidden="true">↓</span></a></p>
+      <div class="about-cols">
+        <div><h3 class="about-k">At work</h3><p>I came to design from engineering and SAP consulting, so tax rules and regulation-heavy workflows don't scare me; untangling them is my favourite kind of puzzle. I love collaborating, and I'm a team player who thrives in a fluid environment. Before I start, I take the time to build my context properly. That groundwork lets me move faster later, with a clearer understanding of the problem.</p></div>
+        <div><h3 class="about-k">Off-screen</h3><p>I'm the one grabbing the mic at every office event, and lately the guitar too; the guitar and I are still negotiating terms. I'm a big pet person, and snorkeling is my newest obsession, one I plan to keep. I'm happiest hanging out with people, especially the creative lot.</p></div>
+      </div>
+      <div class="strip" aria-label="Snapshots of Rithika off-screen">
+          <figure class="snap" style="--r:-3deg">
+            <div class="snap-ph" data-photo="singing"><img src="assets/about/singing.webp" width="800" height="800" loading="lazy" decoding="async" alt="Rithika singing on stage at an office event, smiling into the mic"></div>
+            <figcaption>Mic: borrowed. Stage: claimed.</figcaption>
+          </figure>
+          <figure class="snap" style="--r:2deg">
+            <div class="snap-ph" data-photo="guitar"><img src="assets/about/guitar.webp" width="800" height="800" loading="lazy" decoding="async" alt="Rithika singing and playing an acoustic guitar on stage"></div>
+            <figcaption>Guitar skills: still teething</figcaption>
+          </figure>
+          <figure class="snap" style="--r:-2deg">
+            <div class="snap-ph" data-photo="snorkel"><img src="assets/about/snorkel.webp" width="800" height="800" loading="lazy" decoding="async" alt="Rithika snorkeling, an underwater selfie in a mask"></div>
+            <figcaption>Fish: unimpressed. Me: obsessed.</figcaption>
+          </figure>
+          <figure class="snap" style="--r:3deg">
+            <div class="snap-ph" data-photo="cats"><img src="assets/about/cats.webp" width="360" height="360" loading="lazy" decoding="async" alt="Rithika's white cat pouncing playfully at her hand"></div>
+            <figcaption>My toughest stakeholder</figcaption>
+          </figure>
+          <figure class="snap" style="--r:-1deg">
+            <div class="snap-ph" data-photo="people"><img src="assets/about/people.webp" width="800" height="800" loading="lazy" decoding="async" alt="Rithika and two friends on the rocks by the sea, arms outstretched toward the sun"></div>
+            <figcaption>Chasing sunsets, together</figcaption>
+          </figure>
+      </div>
+      <div class="do">
+        <h3 class="do-k">What I do</h3>
+        <ul class="do-flow">
+          <li>0→1 Product Design</li><li>UX Flows</li><li>User Research</li><li>Usability Testing</li><li>Information Architecture</li><li>Interaction Design</li><li>Prototyping</li><li>Compliance UX</li><li>Onboarding</li>
+        </ul>
+        <h3 class="do-k">Toolkit</h3>
+        <ul class="chips do-tools">
+          <li>Figma</li><li>FigJam</li><li>Adobe XD</li><li>Photoshop</li><li>VS Code</li><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Notion</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="exp-title">Experience</h2>
+        <p>From an engineering degree to designing at Zoho: the road so far, oldest stop first. Scroll to travel it.</p>
+      </div>
+      <div class="roadmap">
+        <svg class="road" aria-hidden="true"></svg>
+        <p class="odo" aria-hidden="true"><span>2017</span></p>
+        <ol class="stops">
+          <li class="stop main l" data-year="2017">
+            <i class="pin"></i>
+            <div class="note"><span class="ch">Ch. 01 · Foundations</span><time>2017 — 2021</time><h3>B.Tech, Information Technology</h3><p class="org">Sri Krishna College of Technology, Coimbatore · CGPA 9.03</p><span class="kind">Education</span></div>
+          </li>
+          <li class="stop side r" data-year="2020.6">
+            <i class="pin"></i>
+            <div class="note"><time>Aug 2020</time><h3>Python Data Structures</h3><p class="org">Coursera</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop side l" data-year="2020.7">
+            <i class="pin"></i>
+            <div class="note"><time>Sep 2020</time><h3>Using Python to Access Web Data</h3><p class="org">Coursera</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop side r" data-year="2021.35">
+            <i class="pin"></i>
+            <div class="note"><time>May 2021</time><h3>First Step Korean</h3><p class="org">Coursera</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop main r" data-year="2021.42">
+            <i class="pin"></i>
+            <div class="note"><span class="ch">Ch. 02 · Pharma &amp; SAP</span><time>Jun 2021 — Oct 2022</time><h3>Junior Engineer → Associate Consultant, SAP QM</h3><p class="org">AstraZeneca · Chennai</p><p>Supported SAP Quality Management for a global pharma company: my grounding in regulated, process-heavy work.</p></div>
+          </li>
+          <li class="stop side l" data-year="2022.42">
+            <i class="pin"></i>
+            <div class="note"><time>Jun 2022</time><h3>Figma UI/UX Design Essentials</h3><p class="org">Udemy</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop main l" data-year="2022.75">
+            <i class="pin"></i>
+            <div class="note"><span class="ch">Ch. 03 · The leap</span><time>Oct 2022 — Apr 2023</time><h3>Career switch: UX upskilling</h3><p class="org">Self-directed + HCL GUVI Zen Class</p><p>Took the leap from SAP consulting into UX design.</p></div>
+          </li>
+          <li class="stop side r" data-year="2022.83">
+            <i class="pin"></i>
+            <div class="note"><time>Nov 2022</time><h3>The Unexpected Power of Lo-Fi UX + UI Prototyping</h3><p class="org">Udemy</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop side l" data-year="2023.08">
+            <i class="pin"></i>
+            <div class="note"><time>Feb 2023</time><h3>UI/UX Beginner Course</h3><p class="org">HCL GUVI</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop side r" data-year="2023.1">
+            <i class="pin"></i>
+            <div class="note"><time>Feb 2023</time><h3>ChatGPT Masterclass: A Complete ChatGPT Guide for Beginners</h3><p class="org">Udemy</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop side l" data-year="2023.17">
+            <i class="pin"></i>
+            <div class="note"><time>Mar 2023</time><h3>Zen Class UI/UX Program</h3><p class="org">HCL GUVI</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop main r" data-year="2023.25">
+            <i class="pin"></i>
+            <div class="note"><span class="ch">Ch. 04 · Into UX</span><time>Apr 2023 — Aug 2023</time><h3>UX Design Intern</h3><p class="org">GUVI Geek Networks · IITM Research Park</p><p>Redesigned the About Us page from research to final UI to tell the brand story more clearly.</p></div>
+          </li>
+          <li class="stop main l" data-year="2023.6">
+            <i class="pin"></i>
+            <div class="note"><span class="ch">Ch. 05 · Zoho</span><time>Aug 2023 — Feb 2026</time><h3>UX Designer</h3><p class="org">Zoho Corporation · Chennai</p><p>Designed MTD for Income Tax and tax filing flows for Zoho Books in the UK, USA and Canada, plus onboarding and core workflows in Zoho Inventory.</p></div>
+          </li>
+          <li class="stop side r" data-year="2025.35">
+            <i class="pin"></i>
+            <div class="note"><time>May 2025</time><h3>GenAI for UX Designers</h3><p class="org">Coursera Instructor Network</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop side l" data-year="2026">
+            <i class="pin"></i>
+            <div class="note"><time>Oct 2026</time><h3>Music Production: Designing Audio Logos</h3><p class="org">Udemy</p><span class="kind">Certification</span></div>
+          </li>
+          <li class="stop dest r" data-year="2026.08">
+            <i class="pin"></i>
+            <div class="note"><span class="ch">You are here</span><time>Feb 2026 — Now</time><h3>Product Experience Designer</h3><p class="org">Zoho Corporation · Chennai</p><p>I own features end to end as their only designer, across Zoho Books and Zoho Inventory: research, competitor audits, prototypes and handoff.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="box">
+        <p class="eyebrow">Hiring, collaborating, or just want to say hi?</p>
+        <h2 id="contact-title">Let's design something that just clicks.</h2>
+        <div class="mail">
+          <a class="addr" href="mailto:workwithrithika@gmail.com">workwithrithika@gmail.com</a>
+          <button class="btn copy-btn" id="copy" type="button" aria-live="polite">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rithika Rajesh · Designed with care in Chennai</span>
+    <span><a href="https://www.linkedin.com/in/rithika-rajesh/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/rajeshrithika" target="_blank" rel="noopener">Behance ↗</a></span>
+  </div>
+</footer>
+
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
+<script src="wink-sfx.js?v=20261225b"></script>
+<script type="module" src="portrait3d.js?v=20261224g"></script>
+<script type="module" src="sparkle-field.js?v=20261224g"></script>
+<script type="module" src="hero-bands.js?v=20261224g"></script>
+<script type="module" src="peel-place.js?v=20261224g"></script>
+<script type="module" src="hero-hi.js?v=20261224g"></script>
+<script type="module" src="home-shine.js?v=20261224g"></script>
+  <script src="work-spotlight.js?v=20261225d" defer></script>
+  <script src="exp-road.js?v=20261224g" defer></script>
+<script src="face-blink.js?v=20261224g" defer></script>
+<script src="face-guide.js?v=20261224g" defer></script>
+<script src="home-hi.js?v=20261224g" defer></script>
+<script type="module" src="site-intro.js?v=20261224g"></script>
+<script>
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('workwithrithika@gmail.com'); b.textContent = 'Copied ✦'; b.classList.add('done'); }
+    catch { b.textContent = 'Press Ctrl/Cmd+C'; }
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
+  });
+</script>
+</body>
+</html>

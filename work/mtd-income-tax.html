@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making Tax Digital for Income Tax — Rithika Rajesh</title>
+  <meta name="description" content="A new UK law moved sole traders from one tax return a year to quarterly updates. I designed the Zoho Books version from scratch, so they can stay compliant without an accountant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/atelier.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="../indie.css?v=20261224g">
+  <link rel="stylesheet" href="../case.css?v=20261224g">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-nav topbar">
+  <a class="brand" href="../index.html">Rithika</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="../index.html#contact" class="btn cream">Let's talk</a>
+  </nav>
+</header>
+
+<main class="case">
+  <header class="chero wrap">
+    <div class="chero-main">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="eyebrow">Case study · Zoho Books UK</p>
+      <h1>Making Tax Digital for Income Tax</h1>
+      <p class="lede">A new UK law moved sole traders from one tax return a year to quarterly updates. I designed the Zoho Books version from scratch, so they can stay compliant without an accountant.</p>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <div class="case-face" data-face="laptop" role="img" aria-label="Rithika in her glasses with a laptop"><canvas width="360" height="360" aria-hidden="true"></canvas></div>
+      <p class="glance-k">At a glance</p>
+      <dl class="facts"><div><dt>Role</dt><dd>Sole product designer</dd></div><div><dt>Timeline</dt><dd>2 years</dd></div><div><dt>Worked with</dt><dd>Product manager, developers, marketing and UK tax experts</dd></div><div><dt>Platform</dt><dd>Web · Zoho Books UK, Sole Trader edition</dd></div><div><dt>Tools</dt><dd>Figma, FigJam</dd></div></dl>
+    </aside>
+    <div class="stats"><div class="stat"><b>0 → 1</b><span>built from a blank page, with no old flow to lean on</span></div><div class="stat"><b>2 years</b><span>as the only designer, from first flow to launch</span></div></div>
+  </header>
+
+  <div class="wrap read">
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-k">Contents</p>
+      <ol>
+        <li><a href="#s01"><b>01</b> Context</a></li>
+        <li><a href="#s02"><b>02</b> The problem</a></li>
+        <li><a href="#s03"><b>03</b> Decision 1</a></li>
+        <li><a href="#s04"><b>04</b> Decision 2</a></li>
+        <li><a href="#s05"><b>05</b> Decision 3</a></li>
+        <li><a href="#s06"><b>06</b> Decision 4</a></li>
+        <li><a class="own" href="#s07"><b>07</b> How I worked</a></li>
+        <li><a href="#s08"><b>08</b> Outcome</a></li>
+      </ol>
+      <i class="toc-bar" aria-hidden="true"></i>
+    </nav>
+    <div class="secs">
+    <section class="sec reveal" aria-labelledby="s01">
+      <p class="lab"><b>01</b><span>Context</span></p>
+      <div class="body"><h2 id="s01">A new law, a fixed date, and every UK accounting product racing to meet it</h2><p>From 6 April 2026, UK sole traders and landlords earning over £50,000 must keep digital records and send HMRC an update every quarter, plus a final submission at year end. That's about 780,000 people in the first wave, and the threshold drops to £30,000 in 2027 and £20,000 in 2028 (GOV.UK).</p><p>Every UK accounting product had to support it. In the Sole Trader edition of Zoho Books, there was nothing to redesign. We were starting from a blank page.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s02">
+      <p class="lab"><b>02</b><span>The problem</span></p>
+      <div class="body"><h2 id="s02">Tax filing, minus the accountant</h2><p>Our users run their own businesses. They aren't accountants, and many file without one. MTD swaps one familiar yearly return for quarterly updates and year-end submissions for each business, each with its own deadline, status and HMRC jargon.</p><p>Meeting the rules was the easy part to define. The hard part was giving people a simple picture of where they stand and what to do next, without making them learn tax first.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s03">
+      <p class="lab"><b>03</b><span>Decision 1</span></p>
+      <div class="body"><h2 id="s03">Small steps, so the next one is always obvious</h2><p>I split setup into guided steps: connect Zoho Books to HMRC, add a National Insurance number, then map each business, one sole-trader business and one property business. Each step does one job.</p><p>When something doesn't match, like a business name at HMRC that differs from the one in Zoho Books, the product says so gently instead of blocking. It explains that filing isn't affected and offers a one-click fix.</p><figure class="fig"><img src="../assets/work/mtd-setup.jpg" width="2000" height="1095" loading="lazy" decoding="async" alt="Setup: connect to HMRC, then map each business. A mismatch gets a reassuring note and a quick fix, not a dead end."><figcaption>Setup: connect to HMRC, then map each business. A mismatch gets a reassuring note and a quick fix, not a dead end.</figcaption></figure></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s04">
+      <p class="lab"><b>04</b><span>Decision 2</span></p>
+      <div class="body"><h2 id="s04">Everything that's due, in one calm list</h2><p>Quarterly updates and year-end submissions sit together in one To Be Filed view, grouped by type. Period, business, due date and status line up side by side, with HMRC's annual tax estimate at the top.</p><p>So "what do I owe, and when?" takes a glance, not a search. The list comes straight from HMRC, so it always matches what HMRC expects.</p><figure class="fig"><img src="../assets/work/mtd-to-be-filed.jpg" width="2000" height="1073" loading="lazy" decoding="async" alt="To Be Filed: quarterly and year-end obligations in one place, with due dates and statuses at a glance."><figcaption>To Be Filed: quarterly and year-end obligations in one place, with due dates and statuses at a glance.</figcaption></figure></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s05">
+      <p class="lab"><b>05</b><span>Decision 3</span></p>
+      <div class="body"><h2 id="s05">Dense data, one layer at a time</h2><p>Tax submissions are dense. Each one opens with what matters most: the business, total taxable profit and the due date. Income and expense categories follow in a numbered order.</p><p>Every HMRC term has an info tip in plain English, right where the question comes up.</p><figure class="fig"><img src="../assets/work/mtd-quarterly-update.jpg" width="2000" height="1074" loading="lazy" decoding="async" alt="Quarterly update: the essentials first, then income and expenses in numbered sections, each with plain-English help."><figcaption>Quarterly update: the essentials first, then income and expenses in numbered sections, each with plain-English help.</figcaption></figure></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s06">
+      <p class="lab"><b>06</b><span>Decision 4</span></p>
+      <div class="body"><h2 id="s06">Help, at the moment of doubt</h2><p>Filing tax alone comes with moments of "am I doing this right?". I added help text along the way and put Contact Support on the filing screen itself, not in a menu, so help is one click away when someone needs it.</p><p>Making support easy to find without cluttering the flow was one of the trickier balances in the project.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s07">
+      <p class="lab"><b>07</b><span>How I worked</span></p>
+      <div class="body"><h2 id="s07">Designing with the people who know the rules</h2><p>As the only designer, I owned the experience end to end, from flows and UI to where the feature sits in the product. I worked closely with:</p><ul class="list"><li>UK tax experts, on the rules and what sole traders actually need</li><li>The product manager, on scope, priorities and edge cases</li><li>Developers, on a reliable, real-time connection to HMRC</li><li>Marketing, on how we present MTD to sole traders</li></ul></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s08">
+      <p class="lab"><b>08</b><span>Outcome</span></p>
+      <div class="body"><h2 id="s08">Live for UK sole traders</h2><p>MTD for Income Tax is live in the Sole Trader edition of Zoho Books UK, and sole traders are filing their quarterly updates through it.</p><blockquote>Compliance decides what to ask. Design decides when and how to ask it. Get the second part right, and people can file their own taxes with confidence.</blockquote></div>
+    </section>
+    </div>
+  </div>
+
+  <a class="next wrap" href="inventory-onboarding.html">
+    <span class="k">Next project</span>
+    <span class="t">Onboarding that adapts to every business · Zoho Inventory <i aria-hidden="true">→</i></span>
+  </a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rithika Rajesh · Designed with care in Chennai</span>
+    <span><a href="../index.html#work">All work</a><a href="https://www.linkedin.com/in/rithika-rajesh/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/rajeshrithika" target="_blank" rel="noopener">Behance ↗</a></span>
+  </div>
+</footer>
+<script src="../case.js?v=20261224g"></script>
+<script src="../case-guide.js?v=20261224g"></script>
+<script src="../face-blink.js?v=20261224g"></script>
+</body>
+</html>

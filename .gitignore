@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+out/
+*.zip
+.originkit/
+.DS_Store
+__pycache__/
+.superdesign/
+facial expressions/
+.unslop-probe.js
+
+# review notes (mention NDA items)
+.unslop-anything/

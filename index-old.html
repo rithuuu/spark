@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rithika Rajesh — Product Experience Designer</title>
+  <meta name="description" content="Rithika Rajesh is a Product Experience Designer in Chennai designing 0→1 flows, compliance UX and onboarding for B2B and B2C products.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav is-hidden" id="top">
+  <a class="brand" href="#top">Rithika</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="assets/resume.pdf" class="resume-link" target="_blank" rel="noopener">Résumé</a>
+    <a href="#contact" class="btn btn-solid btn-sm">Let's talk</a>
+  </nav>
+</header>
+
+<!-- INTRO: pinned star that expands on scroll; first fold scrolls away over it -->
+<section class="intro" id="intro">
+  <h1 class="sr-only">Rithika Rajesh — Product Experience Designer</h1>
+  <div class="stage">
+    <div class="face-wrap" id="faceWrap">
+      <svg class="face" id="face" viewBox="0 0 400 400" role="img" aria-label="A hand-inked portrait of a woman with long wavy purple hair, blunt bangs, huge black eyes with gold eyeshadow, freckles and gold hoop earrings, surrounded by yellow sparkles. The eyes follow your pointer. Click an eye and she winks.">
+        <defs>
+          <clipPath id="eyeClip"><path d="M-30 0 Q-16 -25 4 -25 Q24 -25 32 -2 Q22 25 0 26 Q-22 26 -30 0Z"/></clipPath>
+          <clipPath id="card"><rect width="400" height="400" rx="30"/></clipPath>
+          <clipPath id="hl"><rect x="0" y="0" width="200" height="500"/></clipPath>
+          <clipPath id="faceClip"><path d="M107 168 C102 198 103 230 108 256 C116 296 152 326 200 337 C248 326 284 296 292 256 C297 230 298 198 293 168 L293 110 L107 110Z"/></clipPath>
+          <!-- left halves; the right side is the same shape mirrored. They run a little past x=200 and are clipped there, so no seam is inked. -->
+          <path id="hbShape" data-w d="M210 66 L200 66 C160 64 118 82 98 114 C80 144 66 186 62 226 C58 250 46 262 46 282 C46 300 62 304 58 322 C54 338 38 336 38 352 C38 360 30 364 22 366 C36 380 52 370 66 380 C80 390 92 372 106 382 C122 392 140 372 156 376 C164 370 158 352 152 340 C148 326 148 300 150 270 L210 270Z"/>
+          <path id="hfShape" data-w d="M210 66 L200 66 C160 64 120 80 100 112 C84 140 72 172 66 206 C68 215 80 216 90 211 L104 207 C108 190 112 176 118 168 L126 170 Q130 158 136 165 L142 167 Q148 155 154 161 L160 161 Q166 149 172 155 L178 153 Q184 143 190 149 L200 147 L210 147Z"/>
+          <clipPath id="hfClip"><use href="#hfShape"/></clipPath>
+          <clipPath id="hbClip"><use href="#hbShape"/></clipPath>
+          <g id="hsB">
+            <use href="#hbShape" class="f-hairBack"/>
+            <g clip-path="url(#hbClip)" fill="none" stroke-linecap="round">
+              <path class="f-hl" stroke-width="3" d="M62 240 C50 262 60 286 50 308 C44 322 52 336 42 352 M80 262 C70 286 82 310 72 334 C66 350 74 362 66 376 M102 296 C94 318 106 340 98 360 C94 370 100 376 98 382 M126 330 C120 346 130 360 124 380"/>
+              <path class="f-hd" stroke-width="3" d="M72 226 C62 250 70 276 58 300 C52 312 60 326 52 342 M92 282 C84 306 96 328 86 352 M140 330 C134 346 144 356 138 372"/>
+            </g>
+            <use href="#hbShape" class="ink" fill="none"/>
+          </g>
+          <g id="hsF">
+            <use href="#hfShape" class="f-hair"/>
+            <g clip-path="url(#hfClip)" fill="none" stroke-linecap="round">
+              <path class="f-hd" stroke-width="3.2" d="M196 74 C170 90 140 120 124 162 M194 80 C176 102 160 126 150 152 M188 72 C150 84 118 112 100 152 M88 150 C80 170 76 190 74 206"/>
+              <path class="f-hl" stroke-width="2.6" d="M192 86 C168 102 146 128 134 160 M184 80 C150 96 124 124 112 170 M176 70 C140 76 106 100 90 140 M132 168 L136 152 M150 162 L154 142 M168 156 L172 136 M186 150 L188 132"/>
+            </g>
+            <use href="#hfShape" class="ink" fill="none"/>
+          </g>
+          <path id="st5" d="M0 -10 L2.5 -3.4 L9.5 -3.1 L4 1.3 L5.9 8.1 L0 4.2 L-5.9 8.1 L-4 1.3 L-9.5 -3.1 L-2.5 -3.4Z" stroke-linejoin="round"/>
+          <symbol id="spk" viewBox="-7.5 -10.5 15 21" style="overflow:visible"><path d="M0 -10 Q1 -2 6.5 0 Q1 2 0 10 Q-1 2 -6.5 0 Q-1 -2 0 -10Z" stroke-linejoin="round"/></symbol>
+        </defs>
+        <rect class="f-bg" width="400" height="400" rx="30"/>
+        <g clip-path="url(#card)">
+        <g id="gAll">
+          <g id="gSpark">
+            <g class="sp" style="--d:0s"><use href="#spk" class="f-spark ink-sp" x="26" y="95" width="46" height="64"/></g>
+            <g class="sp" style="--d:-.9s"><use href="#spk" class="f-spark ink-sp" x="9" y="156" width="37" height="52"/></g>
+            <g class="sp" style="--d:-1.7s"><use href="#spk" class="f-spark ink-sp" x="325" y="219" width="39" height="54"/></g>
+            <g class="sp" style="--d:-.4s"><use href="#spk" class="f-spark ink-sp" x="340" y="263" width="43" height="60"/></g>
+            <g class="sp" style="--d:-1.2s"><path class="f-cross" transform="translate(166 39)" d="M0 -9 V-2.5 M0 2.5 V9 M-9 0 H-2.5 M2.5 0 H9"/></g>
+            <g class="sp" style="--d:-.2s"><path class="f-cross" transform="translate(338 119)" d="M0 -9 V-2.5 M0 2.5 V9 M-9 0 H-2.5 M2.5 0 H9"/></g>
+            <g class="sp" style="--d:-1.5s"><use href="#spk" class="f-mint" x="79" y="85" width="11" height="15"/></g>
+            <g class="sp" style="--d:-.7s"><use href="#spk" class="f-mint" x="346" y="344" width="14" height="19"/></g>
+            <circle class="f-ring" cx="71" cy="62" r="3"/><circle class="f-ring" cx="258" cy="63" r="3.4"/><circle class="f-ring" cx="29" cy="264" r="4"/>
+            <circle class="f-dot" cx="299" cy="79" r="2"/><circle class="f-dot" cx="343" cy="181" r="2"/><circle class="f-dot" cx="42" cy="287" r="1.8"/><circle class="f-dot" cx="334" cy="320" r="1.6"/><circle class="f-dot" cx="38" cy="229" r="1.6"/>
+          </g>
+          <g id="bust" transform="translate(200 210) scale(.96) translate(-200 -210)">
+          <g id="gBack">
+            <g clip-path="url(#hl)"><use href="#hsB"/></g>
+            <g transform="translate(400 0) scale(-1 1)"><g clip-path="url(#hl)"><use href="#hsB"/></g></g>
+          </g>
+          <g id="gNeck"></g>
+          <g id="gFace">
+            <path class="f-ear ink" d="M108 198 C92 190 74 204 74 226 C74 246 90 258 108 252Z"/>
+            <path class="f-ear-l" fill="none" stroke-width="3" stroke-linecap="round" d="M92 214 C84 216 84 232 94 240"/>
+            <path class="f-ear ink" d="M292 198 C308 190 326 204 326 226 C326 246 310 258 292 252Z"/>
+            <path class="f-ear-l" fill="none" stroke-width="3" stroke-linecap="round" d="M308 214 C316 216 316 232 306 240"/>
+            <g data-opt="hoops">
+              <ellipse cx="101" cy="278" rx="11" ry="21" fill="none" stroke="var(--f-ink)" stroke-width="8.5"/><ellipse cx="101" cy="278" rx="11" ry="21" fill="none" class="f-gold-s" stroke-width="4"/>
+              <ellipse cx="299" cy="278" rx="11" ry="21" fill="none" stroke="var(--f-ink)" stroke-width="8.5"/><ellipse cx="299" cy="278" rx="11" ry="21" fill="none" class="f-gold-s" stroke-width="4"/>
+            </g>
+            <path class="f-skin ink" data-w d="M107 168 C102 198 103 230 108 256 C116 296 152 326 200 337 C248 326 284 296 292 256 C297 230 298 198 293 168 L293 110 L107 110Z"/>
+            <g clip-path="url(#faceClip)">
+              <g opacity=".55"><g clip-path="url(#hl)"><use href="#hfShape" class="f-cast" transform="translate(0 9)"/></g><g transform="translate(400 0) scale(-1 1)"><g clip-path="url(#hl)"><use href="#hfShape" class="f-cast" transform="translate(0 9)"/></g></g></g>
+              <g data-opt="blush"><circle class="f-blushc" cx="128" cy="293" r="25"/><circle class="f-blushc" cx="272" cy="293" r="25"/></g>
+            </g>
+            <g id="freck" data-opt="freckles"></g>
+          </g>
+          <g id="gFeat">
+            <g class="f-brow ink-b" fill="none" stroke-width="11"><path d="M113 196 Q138 178 168 181 Q182 183 189 194"/><path d="M287 196 Q262 178 232 181 Q218 183 211 194"/></g>
+            <g transform="translate(152 230)" id="eyeL" class="eye">
+              <path class="f-shadow" d="M-42 -8 Q-38 -46 0 -46 Q34 -44 42 -10 Q8 -34 -42 -8Z"/>
+              <path class="f-shadow-hi" d="M-12 -38 Q8 -42 24 -34 Q6 -32 -12 -38Z"/>
+              <g class="open">
+                <path d="M-30 0 Q-16 -25 4 -25 Q24 -25 32 -2 Q22 25 0 26 Q-22 26 -30 0Z" fill="#fff8ee"/>
+                <g clip-path="url(#eyeClip)"><g id="pL" transform="translate(0 0)"><circle r="24" cx="0" cy="1" class="f-iris"/></g></g>
+                <path d="M-30 0 Q-16 -25 4 -25 Q24 -25 32 -2 Q22 25 0 26 Q-22 26 -30 0Z" fill="none" class="ink-s"/>
+                <path d="M-33 4 Q-34 -22 4 -29 Q28 -28 36 -2 Q26 -19 4 -21 Q-16 -21 -27 6Z" class="f-liner"/>
+                <path d="M-33 0 Q-44 -4 -60 -26 Q-42 -28 -26 -14Z" class="f-liner"/>
+                <path d="M-24 17 l-7 6 M-17 22 l-5 8 M-9 25 l-2 8" class="f-liner-s" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <path class="closed f-liner-s" d="M-34 6 Q0 26 36 2" fill="none" stroke-width="8" stroke-linecap="round"/>
+              <path class="closed f-liner" d="M-33 3 Q-44 -1 -60 -22 Q-42 -24 -26 -10Z"/>
+            </g>
+            <g transform="translate(248 230) scale(-1 1)" id="eyeR" class="eye">
+              <path class="f-shadow" d="M-42 -8 Q-38 -46 0 -46 Q34 -44 42 -10 Q8 -34 -42 -8Z"/>
+              <path class="f-shadow-hi" d="M-12 -38 Q8 -42 24 -34 Q6 -32 -12 -38Z"/>
+              <g class="open">
+                <path d="M-30 0 Q-16 -25 4 -25 Q24 -25 32 -2 Q22 25 0 26 Q-22 26 -30 0Z" fill="#fff8ee"/>
+                <g clip-path="url(#eyeClip)"><g id="pR" transform="translate(0 0)"><circle r="24" cx="0" cy="1" class="f-iris"/></g></g>
+                <path d="M-30 0 Q-16 -25 4 -25 Q24 -25 32 -2 Q22 25 0 26 Q-22 26 -30 0Z" fill="none" class="ink-s"/>
+                <path d="M-33 4 Q-34 -22 4 -29 Q28 -28 36 -2 Q26 -19 4 -21 Q-16 -21 -27 6Z" class="f-liner"/>
+                <path d="M-33 0 Q-44 -4 -60 -26 Q-42 -28 -26 -14Z" class="f-liner"/>
+                <path d="M-24 17 l-7 6 M-17 22 l-5 8 M-9 25 l-2 8" class="f-liner-s" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <path class="closed f-liner-s" d="M-34 6 Q0 26 36 2" fill="none" stroke-width="8" stroke-linecap="round"/>
+              <path class="closed f-liner" d="M-33 3 Q-44 -1 -60 -22 Q-42 -24 -26 -10Z"/>
+            </g>
+            <path d="M193 264 Q191 256 198 256 Q205 256 205 263 Q204 269 198 269 Q193 269 193 264Z" fill="none" class="f-nose" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="f-nose-f" cx="195.5" cy="264" r="1.3"/><circle class="f-nose-f" cx="201.5" cy="264" r="1.3"/>
+            <path d="M163 288 Q171 297 182 299 M237 288 Q229 297 218 299" class="ink-n" fill="none" stroke-width="2.4"/>
+            <path class="f-lip ink-s" d="M170 293 Q184 286 192 290 Q199 285 206 290 Q216 286 230 293 Q214 300 200 300 Q184 300 170 293Z"/>
+            <path class="f-lip ink-s" d="M175 297 Q200 308 225 297 Q216 313 200 314 Q184 313 175 297Z"/>
+            <path d="M190 306 Q198 309 208 305" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>
+            <path d="M189 319 Q200 322 211 319" class="f-shade-s" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+            <circle id="hitL" cx="152" cy="230" r="44" fill="transparent" class="hit" data-eye="0"/><circle id="hitR" cx="248" cy="230" r="44" fill="transparent" class="hit" data-eye="1"/>
+          </g>
+          <g id="gFringe">
+            <g clip-path="url(#hl)"><use href="#hsF"/></g>
+            <g transform="translate(400 0) scale(-1 1)"><g clip-path="url(#hl)"><use href="#hsF"/></g></g>
+            <path d="M198 72 Q196 60 178 55 M202 72 Q204 60 222 55" class="ink" fill="none" stroke-width="3.6"/>
+            <g data-opt="clips"><g transform="translate(110 152) scale(1.3) translate(-110 -152)">
+              <g transform="translate(126 123) rotate(-28)"><path class="f-gold ink-s" d="M-4 -12 A12 12 0 1 0 10 6 A9 9 0 1 1 -4 -12Z"/></g>
+              <g transform="rotate(-38 107 143)"><ellipse cx="107" cy="143" rx="15" ry="7" fill="none" stroke="var(--f-ink)" stroke-width="6"/><ellipse cx="107" cy="143" rx="15" ry="7" fill="none" class="f-gold-s" stroke-width="2.6"/></g>
+              <use href="#st5" class="f-gold ink-s" transform="translate(114 149) scale(.95)"/>
+              <g transform="rotate(-48 96 170)"><ellipse cx="96" cy="170" rx="18" ry="8" fill="none" stroke="var(--f-ink)" stroke-width="6"/><ellipse cx="96" cy="170" rx="18" ry="8" fill="none" class="f-gold-s" stroke-width="2.6"/></g>
+              <use href="#st5" class="f-gold ink-s" transform="translate(106 178) scale(1.2)"/>
+            </g></g>
+          </g>
+          <g id="gShades"></g>
+          </g>
+        </g>
+        </g>
+      </svg>
+    </div>
+    <div class="twk" id="twk" aria-hidden="true">
+<svg class="star" id="star" viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs>
+        <clipPath id="starClip"><path d="M-4 -98 Q5 -5 84 -2 Q5 5 -3 98 Q-5 5 -86 2 Q-5 -5 -4 -98Z"/></clipPath>
+        <linearGradient id="fTL" gradientUnits="userSpaceOnUse" x1="-1.5" y1="0" x2="-36" y2="0"><stop offset="0" stop-color="#fffbe2"/><stop offset=".1" stop-color="#ffeaa2"/><stop offset=".38" stop-color="#e9c35a"/><stop offset=".72" stop-color="#ad7c1b"/><stop offset=".9" stop-color="#7c5510"/><stop offset="1" stop-color="#d2a83f"/></linearGradient>
+        <linearGradient id="fTR" gradientUnits="userSpaceOnUse" x1="-1.5" y1="0" x2="36" y2="0"><stop offset="0" stop-color="#f7de86"/><stop offset=".2" stop-color="#c99b2d"/><stop offset=".55" stop-color="#8b5f13"/><stop offset=".85" stop-color="#5f3e09"/><stop offset="1" stop-color="#b98b2b"/></linearGradient>
+        <linearGradient id="fRT" gradientUnits="userSpaceOnUse" x1="0" y1="-1" x2="0" y2="-36"><stop offset="0" stop-color="#fffbe2"/><stop offset=".1" stop-color="#ffeaa2"/><stop offset=".38" stop-color="#e9c35a"/><stop offset=".72" stop-color="#ad7c1b"/><stop offset=".9" stop-color="#7c5510"/><stop offset="1" stop-color="#d2a83f"/></linearGradient>
+        <linearGradient id="fRB" gradientUnits="userSpaceOnUse" x1="0" y1="-1" x2="0" y2="36"><stop offset="0" stop-color="#f7de86"/><stop offset=".2" stop-color="#c99b2d"/><stop offset=".55" stop-color="#8b5f13"/><stop offset=".85" stop-color="#5f3e09"/><stop offset="1" stop-color="#b98b2b"/></linearGradient>
+        <linearGradient id="fBL" gradientUnits="userSpaceOnUse" x1="-1.5" y1="0" x2="-36" y2="0"><stop offset="0" stop-color="#f7de86"/><stop offset=".2" stop-color="#c99b2d"/><stop offset=".55" stop-color="#8b5f13"/><stop offset=".85" stop-color="#5f3e09"/><stop offset="1" stop-color="#b98b2b"/></linearGradient>
+        <linearGradient id="fBR" gradientUnits="userSpaceOnUse" x1="-1.5" y1="0" x2="36" y2="0"><stop offset="0" stop-color="#fffbe2"/><stop offset=".1" stop-color="#ffeaa2"/><stop offset=".38" stop-color="#e9c35a"/><stop offset=".72" stop-color="#ad7c1b"/><stop offset=".9" stop-color="#7c5510"/><stop offset="1" stop-color="#d2a83f"/></linearGradient>
+        <linearGradient id="fLT" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="-36"><stop offset="0" stop-color="#fffbe2"/><stop offset=".1" stop-color="#ffeaa2"/><stop offset=".38" stop-color="#e9c35a"/><stop offset=".72" stop-color="#ad7c1b"/><stop offset=".9" stop-color="#7c5510"/><stop offset="1" stop-color="#d2a83f"/></linearGradient>
+        <linearGradient id="fLB" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="36"><stop offset="0" stop-color="#f7de86"/><stop offset=".2" stop-color="#c99b2d"/><stop offset=".55" stop-color="#8b5f13"/><stop offset=".85" stop-color="#5f3e09"/><stop offset="1" stop-color="#b98b2b"/></linearGradient>
+        <linearGradient id="rT" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="-4" y2="-96"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rR" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="84" y2="-2"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rB" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="-3" y2="96"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rL" gradientUnits="userSpaceOnUse" x1="-6" y1="0" x2="-86" y2="2"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe2"/><stop offset=".45" stop-color="#e2b84e"/><stop offset=".55" stop-color="#8d6110"/><stop offset="1" stop-color="#5a3a07"/></linearGradient>
+        <radialGradient id="core" cx="0" cy="0" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".3" stop-color="#f7de8a" stop-opacity=".75"/><stop offset=".55" stop-color="#a8761a" stop-opacity=".16"/><stop offset="1" stop-color="#5a3a07" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glint" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(6 -5) scale(6 3.6) rotate(-25)"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g clip-path="url(#starClip)">
+        <rect x="-100" y="-100" width="200" height="200" fill="#c9962a"/>
+        <polygon points="0,0 0,-130 -130,-130" fill="url(#fTL)"/>
+        <polygon points="0,0 0,-130 130,-130" fill="url(#fTR)"/>
+        <polygon points="0,0 130,-130 130,0" fill="url(#fRT)"/>
+        <polygon points="0,0 130,0 130,130" fill="url(#fRB)"/>
+        <polygon points="0,0 130,130 0,130" fill="url(#fBR)"/>
+        <polygon points="0,0 0,130 -130,130" fill="url(#fBL)"/>
+        <polygon points="0,0 -130,130 -130,0" fill="url(#fLB)"/>
+        <polygon points="0,0 -130,0 -130,-130" fill="url(#fLT)"/>
+        <path d="M-2 -6 L-4 -96 L-1 -6Z" fill="url(#rT)"/>
+        <path d="M6 -1 L84 -2 L6 1Z" fill="url(#rR)"/>
+        <path d="M-2 6 L-3 96 L-1 6Z" fill="url(#rB)"/>
+        <path d="M-6 -1 L-86 2 L-6 1Z" fill="url(#rL)"/>
+        <circle r="34" fill="url(#core)"/>
+        <ellipse cx="6" cy="-5" rx="6" ry="3.6" fill="url(#glint)" transform="rotate(-25 6 -5)"/>
+        <g id="sweep" style="mix-blend-mode:overlay" transform="translate(-140 0) rotate(15)"><rect x="-20" y="-160" width="40" height="320" fill="url(#sweepG)"/></g>
+        <path d="M-4 -98 Q5 -5 84 -2 Q5 5 -3 98 Q-5 5 -86 2 Q-5 -5 -4 -98Z" fill="none" stroke="url(#rim)" stroke-width="2.8" stroke-linejoin="round"/>
+      </g>
+      <path id="starPath" d="M-4 -98 Q5 -5 84 -2 Q5 5 -3 98 Q-5 5 -86 2 Q-5 -5 -4 -98Z" fill="none" stroke="#7a520f" stroke-width="1" stroke-linejoin="round"/>
+    </svg>
+    </div>
+    <button class="hint" id="hint" type="button"><span id="hintText">✦ click her eye</span></button>
+    <button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button>
+        <div class="words w-black" id="wBlack"><span>I design the what, the why and the where of every element in your product.</span></div>
+    <div class="black" id="black"></div>
+    <div class="words w-gold" id="wGold" aria-hidden="true"><span>I design the what, the why and the where of every element in your product.</span></div>
+  </div>
+
+</section>
+
+<main>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <p>Products I've shaped for real users, from 0→1 compliance flows to onboarding that adapts to every business, and even a sound.</p>
+    </div>
+
+    <article class="project">
+      <div class="project-num"><i aria-hidden="true">✦</i>01</div>
+      <div class="project-body">
+        <p class="meta">Zoho Books · UK <span>2 years</span></p>
+        <h3>Making Tax Digital for Income Tax</h3>
+        <p class="highlight">A new tax law, designed from scratch</p>
+        <p>A government-mandated tax filing flow, designed from scratch, so UK sole traders can file their own taxes without an accountant.</p>
+        <ul class="tags"><li>0→1</li><li>UX Flows</li><li>Compliance UX</li><li>Product Positioning</li></ul>
+        <a href="#" class="case-link">Read case study <span>→</span></a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-num"><i aria-hidden="true">✦</i>02</div>
+      <div class="project-body">
+        <p class="meta">Zoho Inventory <span>4 months</span> <span class="badge">In development · NDA</span></p>
+        <h3>Onboarding that adapts to every business</h3>
+        <p>Most trial users never went past step one. I rebuilt onboarding around six business types, with getting started one click away on every screen.</p>
+        <ul class="tags"><li>Onboarding</li><li>Activation</li><li>Progressive Disclosure</li></ul>
+        <a href="#" class="case-link">Read case study <span>→</span></a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-num"><i aria-hidden="true">✦</i>03</div>
+      <div class="project-body">
+        <p class="meta">Zoho Payments <span>1 week</span> <span class="badge">Implementation in progress</span></p>
+        <h3>A sonic logo for a payment terminal</h3>
+        <p class="highlight">Composed and produced solo in GarageBand</p>
+        <p>Five soft piano notes that rise, then settle: the sound Zoho Payments' Android terminal makes as it boots up.</p>
+        <ul class="tags"><li>Sonic Branding</li><li>Audio UX</li><li>Brand Identity</li></ul>
+        <a href="#" class="case-link">Read case study <span>→</span></a>
+      </div>
+    </article>
+
+    <article class="project project-soon">
+      <div class="project-num"><i aria-hidden="true">✦</i>04</div>
+      <div class="project-body">
+        <p class="meta">Personal <span>In progress</span> <span class="badge">Launching in March</span></p>
+        <h3>Something new, coming soon.</h3>
+        <p>I've started working on a personal project of my own. It's still in progress, and I'll share the full story here once it launches.</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>0→1 Product Design</span><b aria-hidden="true">✦</b><span>UX Flows</span><b aria-hidden="true">✦</b><span>User Research</span><b aria-hidden="true">✦</b><span>Usability Testing</span><b aria-hidden="true">✦</b><span>Information Architecture</span><b aria-hidden="true">✦</b><span>Interaction Design</span><b aria-hidden="true">✦</b><span>Prototyping</span><b aria-hidden="true">✦</b><span>Compliance UX</span><b aria-hidden="true">✦</b><span>Onboarding</span><b aria-hidden="true">✦</b><span>Progressive Disclosure</span><b aria-hidden="true">✦</b><span>Product Positioning</span><b aria-hidden="true">✦</b><span>Figma</span><b aria-hidden="true">✦</b><span>FigJam</span><b aria-hidden="true">✦</b><span>0→1 Product Design</span><b aria-hidden="true">✦</b><span>UX Flows</span><b aria-hidden="true">✦</b><span>User Research</span><b aria-hidden="true">✦</b><span>Usability Testing</span><b aria-hidden="true">✦</b><span>Information Architecture</span><b aria-hidden="true">✦</b><span>Interaction Design</span><b aria-hidden="true">✦</b><span>Prototyping</span><b aria-hidden="true">✦</b><span>Compliance UX</span><b aria-hidden="true">✦</b><span>Onboarding</span><b aria-hidden="true">✦</b><span>Progressive Disclosure</span><b aria-hidden="true">✦</b><span>Product Positioning</span><b aria-hidden="true">✦</b><span>Figma</span><b aria-hidden="true">✦</b><span>FigJam</span><b aria-hidden="true">✦</b></div></div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-head"><h2>About me</h2></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I've been designing products for 3+ years, and my favourite part is stepping into different users' shoes. The same screen can read completely differently from one person to the next, and designing for all of those perspectives at once is what keeps me hooked.</p>
+        <p>I came to design from engineering and SAP consulting, which is probably why tax rules and regulation-heavy workflows don't scare me. Untangling them into something simple is my favourite kind of puzzle.</p>
+        <p>Off-screen, I'm the one grabbing the mic at office events, singing and performing like it's a sold-out show. Lately I've also been subjecting everyone within earshot to my not-so-great guitar skills. The guitar and I are still negotiating terms. I'm winning, slowly. 🎸</p>
+        <a href="assets/resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download résumé</a>
+      </div>
+      <div class="about-lists">
+        <h4>What I do</h4>
+        <ul class="tags">
+          <li>0→1 Product Design</li><li>UX Flows</li><li>User Research</li><li>Usability Testing</li>
+          <li>Information Architecture</li><li>Interaction Design</li><li>Prototyping</li>
+          <li>Compliance UX</li><li>Onboarding</li><li>Progressive Disclosure</li><li>Product Positioning</li>
+        </ul>
+        <h4>Toolkit</h4>
+        <ul class="tags">
+          <li>Figma</li><li>FigJam</li><li>Adobe XD</li><li>Photoshop</li><li>VS Code</li>
+          <li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Notion</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-head"><h2>Experience</h2></div>
+    <ol class="timeline">
+      <li><time>Feb 2026 — Now</time><div><h3>Product Experience Designer</h3><p class="org">Zoho Corporation · Chennai</p><p>Sole designer owning features end to end across Zoho Books and Zoho Inventory, from research and competitor audits to prototypes, usability tests and dev QA.</p></div></li>
+      <li><time>Aug 2023 — Feb 2026</time><div><h3>UX Designer</h3><p class="org">Zoho Corporation · Chennai</p><p>Designed MTD Income Tax and tax filing flows for Zoho Books across the UK, USA and Canada, plus Zoho Inventory onboarding and core workflows such as stock, multi-warehouse, orders and fulfilment.</p></div></li>
+      <li><time>Apr 2023 — Aug 2023</time><div><h3>UX Design Intern</h3><p class="org">GUVI Geek Networks · IITM Research Park</p><p>Redesigned the About Us page from research to final UI to tell the brand story more clearly.</p></div></li>
+      <li><time>Oct 2022 — Apr 2023</time><div><h3>Career switch: UX upskilling</h3><p class="org">Self-directed + HCL GUVI Zen Class</p><p>Took the leap from SAP consulting into UX design.</p></div></li>
+      <li><time>Jun 2021 — Oct 2022</time><div><h3>Junior Engineer → Associate Consultant, SAP QM</h3><p class="org">AstraZeneca · Chennai</p><p>Supported SAP Quality Management for a global pharma company. This was my grounding in regulated, process-heavy systems.</p></div></li>
+    </ol>
+
+    <h3 class="sub-head">Education &amp; certifications</h3>
+    <ol class="timeline compact">
+      <li><time>2025</time><div><h3>GenAI for UX Designers</h3><p class="org">Coursera</p></div></li>
+      <li><time>2023</time><div><h3>Zen Class UI/UX Program</h3><p class="org">HCL GUVI</p></div></li>
+      <li><time>2022</time><div><h3>Figma UI/UX Design Essentials</h3><p class="org">Udemy</p></div></li>
+      <li><time>2017 — 2021</time><div><h3>B.Tech, Information Technology</h3><p class="org">Sri Krishna College of Technology, Coimbatore · CGPA 9.03</p></div></li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <span class="spin-star" aria-hidden="true">✦</span>
+    <p class="eyebrow">Hiring, collaborating, or just want to say hi?</p>
+    <h2 class="big">Let's design something people get on the first try.</h2>
+    <div class="email-row">
+      <a href="mailto:workwithrithika@gmail.com" class="email">workwithrithika@gmail.com</a>
+      <button class="btn btn-ghost btn-sm" id="copyEmail" type="button">Copy</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Rithika Rajesh · Designed with care in Chennai</span>
+  <span class="social">
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance ↗</a>
+  </span>
+</footer>
+
+<script src="face.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

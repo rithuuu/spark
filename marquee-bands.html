@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Bands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  html, body { height: 100%; margin: 0; background: #000; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, calc(100vh * 912 / 600)); height: auto; aspect-ratio: 912 / 600; }
+</style>
+</head>
+<body>
+<canvas id="c" width="912" height="600" aria-label="Two crossing bands of scrolling type: i design the what, the when, and the who"></canvas>
+<script>
+(() => {
+  const W = 912, H = 600;
+  // the website's palette: black page, warm cream type, gold (the gradient is the one on the headings)
+  const C = { page: '#000000', ink: '#0b0b0c', cream: '#f5f2ea', muted: '#9b978d', gold: '#e6c15a', goldDeep: '#b8861c' };
+  const SANS = '"Inter Tight", system-ui, sans-serif', SERIF = '"Instrument Serif", "Times New Roman", serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
+  const SIZE = 70;
+
+  // easing words from the brief
+  function bezier(x1, y1, x2, y2) {
+    return x => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let lo = 0, hi = 1, s = x;
+      for (let i = 0; i < 24; i++) {
+        s = (lo + hi) / 2;
+        const bx = 3 * (1 - s) * (1 - s) * s * x1 + 3 * (1 - s) * s * s * x2 + s * s * s;
+        bx < x ? lo = s : hi = s;
+      }
+      return 3 * (1 - s) * (1 - s) * s * y1 + 3 * (1 - s) * s * s * y2 + s * s * s;
+    };
+  }
+  const easeOut = bezier(0.16, 1, 0.3, 1), glide = bezier(0.65, 0, 0.35, 1), lands = bezier(0.34, 1.56, 0.64, 1);
+  const clamp01 = v => Math.min(1, Math.max(0, v));
+
+  // what each band says: runs of text, each in its own face / colour, then a dot between the repeats
+  const BANDS = [
+    { // the lower band: cream, tilted -7 degrees, scrolling left
+      y: 292, angle: -7 * Math.PI / 180, h: 122, dir: -1, delay: 0,
+      fill: ctx => C.cream,
+      runs: [['i design ', 'sans', C.ink], ['the what', 'serif', C.goldDeep], [', ', 'sans', C.ink], ['the when', 'serif', C.goldDeep]],
+      dot: C.goldDeep,
+    },
+    { // over it: the gold band, tilted +5 degrees, scrolling right
+      y: 322, angle: 5 * Math.PI / 180, h: 122, dir: 1, delay: 0.1,
+      fill: ctx => { const g = ctx.createLinearGradient(-760, -60, 760, 60); g.addColorStop(0, '#fff3bd'); g.addColorStop(.28, '#e6c15a'); g.addColorStop(.55, '#b8861c'); g.addColorStop(.8, '#f1d77c'); g.addColorStop(1, '#a8761a'); return g; },
+      runs: [['and ', 'sans', C.ink], ['the who', 'serif', C.ink]],
+      dot: C.ink,
+    },
+  ];
+  const GAP = 64, DOT_R = 7, SPAN = 1700;     // space around a dot, dot radius, how wide a band is drawn (always wider than the canvas diagonal)
+  let metrics = null;                          // measured once the fonts are in
+
+  const fontOf = k => k === 'serif' ? `italic 400 ${SIZE * 1.08}px ${SERIF}` : `500 ${SIZE}px ${SANS}`;
+  function measure(ctx) {
+    metrics = BANDS.map(b => {
+      let w = 0; const parts = b.runs.map(([txt, face]) => { ctx.font = fontOf(face); const tw = ctx.measureText(txt).width; w += tw; return tw; });
+      return { parts, text: w, period: w + GAP * 2 };
+    });
+  }
+
+  // the whole animation: every frame depends only on t (0..1)
+  function draw(ctx, t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = C.page; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 520);
+    glow.addColorStop(0, 'rgba(230,193,90,.10)'); glow.addColorStop(1, 'rgba(230,193,90,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    if (!metrics) return;
+
+    BANDS.forEach((b, i) => {
+      const m = metrics[i];
+      const u = clamp01((t - b.delay) / 0.62);                    // each band's own slide-in clock; the second starts 0.1 later
+      const slide = (1 - easeOut(u)) * b.dir * -1 * 1500;         // in from off screen along its own tilt (the left band from the right, the right band from the left)
+      const off = (((b.dir * t * m.period) % m.period) + m.period) % m.period;   // constant speed: exactly one repeat over the 2 s, so the loop point matches
+      ctx.save();
+      ctx.translate(W / 2, b.y); ctx.rotate(b.angle); ctx.translate(slide, 0);
+      // the soft shadow the band casts
+      ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 16;
+      ctx.fillStyle = b.fill(ctx); ctx.fillRect(-SPAN / 2, -b.h / 2, SPAN, b.h);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      // hairline edges so the bands read on the black page
+      ctx.fillStyle = i === 0 ? 'rgba(0,0,0,.08)' : 'rgba(255,243,189,.55)'; ctx.fillRect(-SPAN / 2, -b.h / 2, SPAN, 1.5);
+      // the type, tiled across the band and shifted by the scroll
+      ctx.beginPath(); ctx.rect(-SPAN / 2, -b.h / 2, SPAN, b.h); ctx.clip();
+      ctx.textBaseline = 'alphabetic';
+      const base = SIZE * 0.33;                                    // baseline, so the type sits in the middle of the band
+      for (let x = -SPAN / 2 - m.period + off; x < SPAN / 2 + m.period; x += m.period) {
+        let px = x;
+        b.runs.forEach(([txt, face, col], k) => { ctx.font = fontOf(face); ctx.fillStyle = col; ctx.fillText(txt, px, base); px += m.parts[k]; });
+        ctx.fillStyle = b.dot; ctx.beginPath(); ctx.arc(px + GAP, base - SIZE * 0.28, DOT_R, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    // the small caps label, like the caption on the site: arrives last, lands
+    const lu = clamp01((t - 0.55) / 0.35), lands_ = lands(lu);
+    ctx.save(); ctx.globalAlpha = clamp01(lu * 2); ctx.translate(0, (1 - lands_) * 14);
+    ctx.font = `500 13px ${MONO}`; ctx.letterSpacing = '1.6px'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = C.cream; ctx.fillText('RITHIKA RAJESH', 40, H - 52);
+    ctx.fillStyle = C.muted; ctx.fillText('PRODUCT EXPERIENCE DESIGNER', 40, H - 30);
+    ctx.restore();
+  }
+
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  function fit() {                                              // sharp on retina: the backing store follows the on-screen size
+    const dpr = window.devicePixelRatio || 1, cssW = canvas.getBoundingClientRect().width || W;
+    canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssW * dpr * H / W);
+  }
+  function frame(t) { const s = canvas.width / W; ctx.setTransform(s, 0, 0, s, 0, 0); draw(ctx, t); }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const PLAY = 2000, HOLD = 1000;
+  function start() {
+    fit(); measure(ctx); frame(1);
+    window.addEventListener('resize', () => { fit(); frame(reduce.matches ? 1 : cur); });
+    let t0 = performance.now(), cur = 1;
+    (function tick(now) {
+      const e = (now - t0) % (PLAY + HOLD);
+      cur = reduce.matches ? 1 : Math.min(1, e / PLAY);         // play 2 s, hold the last frame 1 s, loop
+      frame(cur); requestAnimationFrame(tick);
+    })(t0);
+    window.draw = draw;                                         // draw(ctx, t) stays available for stills
+  }
+  // wait for the fonts before the first frame
+  Promise.all([`500 ${SIZE}px "Inter Tight"`, `italic 400 ${SIZE}px "Instrument Serif"`, '500 13px "JetBrains Mono"'].map(f => document.fonts.load(f)))
+    .then(() => document.fonts.ready).then(start, start);
+})();
+</script>
+</body>
+</html>

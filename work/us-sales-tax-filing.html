@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filing US sales tax without leaving the books — Rithika Rajesh</title>
+  <meta name="description" content="US businesses track every sale in Zoho Books, but filing the tax meant heading off to government portals. I&#x27;m designing a flow to review and file returns from inside Zoho Books, with a filing partner handling the submission.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/atelier.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="../indie.css?v=20261224g">
+  <link rel="stylesheet" href="../case.css?v=20261224g">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-nav topbar">
+  <a class="brand" href="../index.html">Rithika</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="../index.html#contact" class="btn cream">Let's talk</a>
+  </nav>
+</header>
+
+<main class="case">
+  <header class="chero wrap">
+    <div class="chero-main">
+      <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="eyebrow">Case study · Zoho Books · USA · In development · NDA</p>
+      <h1>Filing US sales tax without leaving the books</h1>
+      <p class="lede">US businesses track every sale in Zoho Books, but filing the tax meant heading off to government portals. I'm designing a flow to review and file returns from inside Zoho Books, with a filing partner handling the submission.</p>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <div class="case-face" data-face="coolers" role="img" aria-label="Rithika in her sunglasses"><canvas width="360" height="360" aria-hidden="true"></canvas></div>
+      <p class="glance-k">At a glance</p>
+      <dl class="facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Timeline</dt><dd>6 months, ongoing</dd></div><div><dt>Worked with</dt><dd>Product managers and developers</dd></div><div><dt>Platform</dt><dd>Web · Zoho Books (USA)</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Tools</dt><dd>Coded prototype, Zoho Books design system</dd></div></dl>
+    </aside>
+    <div class="stats"><div class="stat"><b>1</b><span>place to prepare, file and track sales tax</span></div><div class="stat"><b>4</b><span>steps from your books to the government portal</span></div><div class="stat"><b>0</b><span>trips out of Zoho Books to file a return</span></div></div>
+  </header>
+
+  <div class="wrap read">
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-k">Contents</p>
+      <ol>
+        <li><a href="#s01"><b>01</b> Context</a></li>
+        <li><a href="#s02"><b>02</b> The problem</a></li>
+        <li><a href="#s03"><b>03</b> The flow</a></li>
+        <li><a href="#s04"><b>04</b> Decision 1</a></li>
+        <li><a href="#s05"><b>05</b> Decision 2</a></li>
+        <li><a href="#s06"><b>06</b> Prototyping in code</a></li>
+        <li><a class="own" href="#s07"><b>07</b> What I owned</a></li>
+        <li><a href="#s08"><b>08</b> What's next</a></li>
+      </ol>
+      <i class="toc-bar" aria-hidden="true"></i>
+    </nav>
+    <div class="secs">
+    <section class="sec reveal" aria-labelledby="s01">
+      <p class="lab"><b>01</b><span>Context</span></p>
+      <div class="body"><h2 id="s01">Sales tax, from the books to the government</h2><p>US businesses on Zoho Books already record every sale there, and the tax on it. Filing that tax was a separate job, done somewhere else.</p><p>We're connecting Zoho Books with a tax-filing partner, so businesses can file sales tax returns to their government portals without leaving the product.</p><p class="note">This feature is in development and under NDA, so this page describes the work and its flow without real screens.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s02">
+      <p class="lab"><b>02</b><span>The problem</span></p>
+      <div class="body"><h2 id="s02">Filing meant leaving the books</h2><p>To file, businesses left Zoho Books and dealt with government portals on their own. It took time, and every manual hand-off was another chance to get something wrong, on a task where mistakes cost money.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s03">
+      <p class="lab"><b>03</b><span>The flow</span></p>
+      <div class="body"><h2 id="s03">Four steps, all inside Zoho Books</h2><ul class="list"><li><b>Connect:</b> link the business's filing account to Zoho Books</li><li><b>Review:</b> check the return Zoho Books prepares from its transactions</li><li><b>File:</b> send it straight to the government portal</li><li><b>Track:</b> see whether each filing was submitted, accepted or needs attention</li></ul><figure class="fig"><img src="../assets/work/sales-tax-filing-flow.svg" width="1600" height="540" loading="lazy" decoding="async" alt="Four steps inside Zoho Books: connect the filing account, review the prepared return, file it to the government portal, and track its status. Review and tracking are highlighted as the hardest design problems."><figcaption>The flow, end to end. Review and tracking are the hardest parts to design.</figcaption></figure></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s04">
+      <p class="lab"><b>04</b><span>Decision 1</span></p>
+      <div class="body"><h2 id="s04">A high-stakes return, easy to check</h2><p>A tax return is complex, and once it's filed, it's filed. The review step has to give people enough confidence to press submit, without showing every number at once.</p><p>I'm laying out the return so a business can check what matters, see where each figure came from, and catch anything odd before it reaches the government.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s05">
+      <p class="lab"><b>05</b><span>Decision 2</span></p>
+      <div class="body"><h2 id="s05">Always know where a filing stands</h2><p>Once a return is filed, businesses need to know what happened to it. Status has to be clear at a glance, especially when a filing fails or is rejected.</p><p>In those moments, the design says what went wrong and what to do next, so a rejection becomes a clear next step, not a worry.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s06">
+      <p class="lab"><b>06</b><span>Prototyping in code</span></p>
+      <div class="body"><h2 id="s06">A prototype that actually runs</h2><p>As with my other recent work, I built the prototype in code, on the Zoho Books design system. Because it runs, the product managers, developers and I can test the review and status screens with realistic data, failures included.</p></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s07">
+      <p class="lab"><b>07</b><span>What I owned</span></p>
+      <div class="body"><h2 id="s07">What I owned</h2><p>Filing is the last step. Before a business can file anything, it has to set up where it owes tax, and that's where some of the hardest work was.</p><h3>Tax regions that match the business</h3><p>A US business can owe tax in many places. I designed how a business keeps its tax regions up to date, based on where its stores are and where they operate, so Zoho Books reflects how it really does business.</p><h3>The right forms for each jurisdiction</h3><p>Every region and jurisdiction has its own forms. The design links a business's regions to the forms it's responsible for, so it knows what to file, and where.</p><h3>Making the whole thing easy to follow</h3><p>The real challenge wasn't one screen. Regions, jurisdictions and forms all depend on each other, and my job was to make that web easy to understand and move through.</p><blockquote>Tax rules are complex by nature. The design's job is to make sure the business doesn't carry that complexity alone.</blockquote></div>
+    </section>
+    <section class="sec reveal" aria-labelledby="s08">
+      <p class="lab"><b>08</b><span>What's next</span></p>
+      <div class="body"><h2 id="s08">More once it ships</h2><p>It's in development. I'll add more of the story here once it's live.</p></div>
+    </section>
+    </div>
+  </div>
+
+  <a class="next wrap" href="mtd-income-tax.html">
+    <span class="k">Next project</span>
+    <span class="t">Making Tax Digital for Income Tax <i aria-hidden="true">→</i></span>
+  </a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rithika Rajesh · Designed with care in Chennai</span>
+    <span><a href="../index.html#work">All work</a><a href="https://www.linkedin.com/in/rithika-rajesh/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/rajeshrithika" target="_blank" rel="noopener">Behance ↗</a></span>
+  </div>
+</footer>
+<script src="../case.js?v=20261224g"></script>
+<script src="../case-guide.js?v=20261224g"></script>
+<script src="../face-blink.js?v=20261224g"></script>
+</body>
+</html>
