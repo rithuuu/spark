@@ -9366,6 +9366,9 @@ var Ee = /* @__PURE__ */ new Map();
 function et(e) {
 	let t = Ee.get(e);
 	if (t) return t;
+	// spark: a picture the page already downloaded and decoded (window.__peelPics, peel-place.js) is used from the first frame, so the stand-in art is never drawn
+	let pre = typeof window < "u" && window.__peelPics && window.__peelPics[e];
+	if (pre && pre.complete && pre.naturalWidth) return t = { state: "ok", img: pre }, Ee.set(e, t), t;
 	let n = { state: "loading" }, r = (t) => {
 		let i = new Image();
 		i.decoding = "async", t && (i.crossOrigin = "anonymous"), i.onload = () => n.state = "ok", i.onerror = () => t ? r(!1) : n.state = "fail", i.src = e, n.img = i;

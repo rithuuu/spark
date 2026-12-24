@@ -9,7 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/atelier.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="indie.css?v=20261225e">
+  <link rel="stylesheet" href="indie.css?v=20261225f">
+  <!-- the first fold's pictures start downloading at once, so the portrait and the stickers arrive together -->
+  <link rel="preload" href="avatar-3d.webp" as="image" type="image/webp" fetchpriority="high" crossorigin>
+  <link rel="preload" href="assets/riso/6_smiley.webp" as="image" type="image/webp" crossorigin>
+  <link rel="preload" href="assets/riso/5_mic.webp" as="image" type="image/webp" crossorigin>
+  <link rel="preload" href="assets/riso/1_cat.webp" as="image" type="image/webp" crossorigin>
+  <link rel="preload" href="assets/riso/3_guitar.webp" as="image" type="image/webp" crossorigin>
+  <link rel="preload" href="assets/riso/2_dog.webp" as="image" type="image/webp" crossorigin>
+  <link rel="preload" href="assets/riso/8_snorkel.webp" as="image" type="image/webp" crossorigin>
 <style>html.intro-on,html.intro-on body{overflow:hidden!important;height:100svh}html.intro-on .site-nav,html.intro-on main>:not(.intro),html.intro-on footer{display:none!important}</style>
 </head>
 <body>
@@ -19,6 +27,7 @@
   <symbol id="spk" viewBox="-7.5 -10.5 15 21" overflow="visible"><path d="M0 -10 Q1 -2 6.5 0 Q1 2 0 10 Q-1 2 -6.5 0 Q-1 -2 0 -10Z" stroke-linejoin="round"/></symbol>
 </svg>
 
+<script>document.documentElement.classList.add('js');</script>
 <script>(() => {   // the intro plays first, and when it ends the page lands on the second fold. Only "All work" from a case study skips it and goes straight to that section.
   const nav = performance.getEntriesByType('navigation')[0], reload = nav && nav.type === 'reload';
   const fromCase = location.hash.length > 1 && /\/work\/[^/]+\.html/.test(document.referrer) && !reload;
@@ -58,8 +67,15 @@
     <!-- six riso stickers (peel-place.js): each is an Originkit PeelSticker, scattered at random; peel one completely to pick it up and place it elsewhere -->
     <div class="portrait" id="portrait">
       <canvas class="portrait-gl" id="portraitGL" aria-hidden="true"></canvas>
-      <img class="portrait-img" src="avatar-3d.png" width="1024" height="1024" alt="Illustrated 3D portrait of Rithika: long wavy dark-brown hair, big dark eyes with winged liner and gold eyeshadow, freckles, pearl earrings and a small smile. She blinks now and then.">
+      <img class="portrait-img" src="avatar-3d.webp" crossorigin="anonymous" width="1024" height="1024" alt="Illustrated 3D portrait of Rithika: long wavy dark-brown hair, big dark eyes with winged liner and gold eyeshadow, freckles, pearl earrings and a small smile. She blinks now and then.">
     </div>
+    <script>(() => {   // the first fold stays dark until her finished 3D face exists, then everything arrives in one go (no flat picture first, no half-loaded stickers)
+      const p = document.getElementById('portrait'), hero = document.getElementById('intro'), show = () => hero.classList.add('ready');
+      const gl = () => p.classList.contains('gl-ready');
+      new MutationObserver((m, o) => { if (gl()) { o.disconnect(); show(); } }).observe(p, { attributes: true, attributeFilter: ['class'] });
+      const flat = () => { if (!gl()) { p.classList.add('no-gl'); show(); } };   // no WebGL, or three.js never arrived: the flat picture stands in
+      if (!window.WebGLRenderingContext) flat(); else setTimeout(flat, 8000);
+    })();</script>
   </section>
 
   <!-- HOME: where the gold leads -->
@@ -308,12 +324,12 @@
 
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
 <script src="wink-sfx.js?v=20261225b"></script>
-<script type="module" src="portrait3d.js?v=20261224g"></script>
+<script type="module" src="portrait3d.js?v=20261225a"></script>
 <script type="module" src="sparkle-field.js?v=20261224g"></script>
 <script type="module" src="hero-bands.js?v=20261224g"></script>
-<script type="module" src="peel-place.js?v=20261224g"></script>
-<script type="module" src="hero-hi.js?v=20261224g"></script>
-<script type="module" src="home-shine.js?v=20261224g"></script>
+<script type="module" src="peel-place.js?v=20261225c"></script>
+<script type="module" src="hero-hi.js?v=20261225a"></script>
+<script type="module" src="home-shine.js?v=20261225a"></script>
   <script src="work-spotlight.js?v=20261225d" defer></script>
   <script src="exp-road.js?v=20261224g" defer></script>
 <script src="face-blink.js?v=20261225a" defer></script>

@@ -1,6 +1,6 @@
 // Second fold: each line of the headline gets the Originkit Shiny Pill (bundled in assets/peel-sticker.js), a sheen that sweeps across it.
 // The base text is transparent so the h1's gold gradient shows through; the font comes from indie.css.
-import { mountShinyPill } from './assets/peel-sticker.js';
+import { mountShinyPill } from './assets/peel-sticker.js?v=20261225a';
 const SHINE = '#ffffff', SPEED = 2.4;                               // sheen colour, and seconds per sweep
 const title = document.getElementById('home-title');
 document.querySelectorAll('#home-title .home-line').forEach(line => {

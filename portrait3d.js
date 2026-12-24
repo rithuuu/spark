@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { SparkleTransition } from './sparkle-transition.js';
 
 const CFG = {
-  image: 'avatar-3d.png',
+  image: 'avatar-3d.webp',
   depth: 0.40,                  // how far the face bulges toward you (world units; the image is 2 wide)
   blink: { min: 2600, max: 6200, close: 55, hold: 20, open: 80, double: 0.18 },  // ms (~130-185 in all, varied per blink); "double" = chance of a quick second blink
   float: { y: 0.045, roll: 0.025, seconds: 6.5 },  // the idle hover: bob distance, sway (rad), period

@@ -1,7 +1,7 @@
 // Six riso stickers, each the Originkit PeelSticker (assets/peel-sticker.js), scattered at random over the first fold.
 // Dragging an edge peels it back and it springs flat on release; the sticker only MOVES once it is peeled completely:
 // pull it past LIFT (about 70% of the box) and the whole sticker lifts off, follows your hand, and presses down where you let go.
-import { mountPeelSticker } from './assets/peel-sticker.js';
+import { mountPeelSticker } from './assets/peel-sticker.js?v=20261225a';
 const hero = document.getElementById('intro');
 if (hero) {
   const LIST = [['6_smiley', 'smiley'], ['5_mic', 'microphone'], ['1_cat', 'cat'], ['3_guitar', 'guitar'], ['2_dog', 'dog'], ['8_snorkel', 'snorkel']];
@@ -22,6 +22,14 @@ if (hero) {
   const VIS = S * .36;                                               // half the visible sticker (the art fills about 70% of the box)
   // keep the "Hi, I'm Rithika" headline readable: measure it once Atelier has loaded (its width depends on the font)
   await Promise.race([document.fonts.load('400 100px Atelier'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+  // wait for every sticker picture (the PeelSticker draws a stand-in while its picture loads) and for her face, so they pop in together
+  const pic = f => 'assets/riso/' + f + '.webp';
+  const PRE = window.__peelPics = {};                                // decoded pictures by url: the PeelSticker draws these from its first frame (assets/peel-sticker.js)
+  const load = f => new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => { PRE[pic(f)] = i; r(); }, r); i.onerror = r; i.src = pic(f); });
+  const want = Object.fromEntries(LIST.map(([f]) => [f, load(f)]));
+  const pics = Promise.all(Object.values(want));
+  const face = new Promise(r => { if (hero.classList.contains('ready')) return r(); new MutationObserver((m, o) => { if (hero.classList.contains('ready')) { o.disconnect(); r(); } }).observe(hero, { attributes: true, attributeFilter: ['class'] }); });
+  await Promise.race([Promise.all([pics, face]), new Promise(r => setTimeout(r, 9000))]);
   const hiEl = hero.querySelector('.hero-hi'), hb = hiEl && hiEl.getBoundingClientRect(), PAD = 10;
   const hi = hb && { l: hb.left - R.left - PAD, r: hb.right - R.left + PAD, t: hb.top - R.top + hb.height * .1 - PAD, b: hb.bottom - R.top - hb.height * .12 + PAD };
   // z: the sticker's size factor (SCALE)
@@ -75,10 +83,12 @@ if (hero) {
     placed.push({ x, y, z });
     const box = document.createElement('div');
     box.className = 'peel' + (reduce ? '' : ' pop'); box.setAttribute('role', 'img'); box.setAttribute('aria-label', name + ' sticker: drag an edge to peel it off, then place it anywhere');
-    box.style.cssText = `left:${x - SZ / 2}px;top:${y - SZ / 2}px;width:${SZ}px;height:${SZ}px;animation-delay:${.5 + i * .1}s;transform:rotate(${rnd(-9, 9).toFixed(1)}deg)`;
+    box.style.cssText = `left:${x - SZ / 2}px;top:${y - SZ / 2}px;width:${SZ}px;height:${SZ}px;animation-delay:${.25 + i * .1}s;transform:rotate(${rnd(-9, 9).toFixed(1)}deg)`;
     box.dataset.sticker = name;
     hero.insertBefore(box, hero.querySelector('.portrait'));
-    mountPeelSticker(box, { image: 'assets/riso/' + file + '.png', background: '#00000000', caption: '', backText: 'rithika', size: 82, border: 20, autoPeel: false });
+    const mount = () => mountPeelSticker(box, { image: pic(file), background: '#00000000', caption: '', backText: 'rithika', size: 82, border: 20, autoPeel: false });
+    if (PRE[pic(file)]) mount();
+    else { box.style.visibility = 'hidden'; want[file].then(() => { box.style.visibility = ''; mount(); }); }   // a very slow picture: its sticker waits for it rather than showing the stand-in
     box.setAttribute('aria-label', name + ' sticker, ' + NOTE[name] + '. Drag an edge to peel it off, then place it anywhere');
     box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !box.classList.contains('lifted')) showTip(box, name, z); });
     box.addEventListener('pointerleave', () => hideTip(box));

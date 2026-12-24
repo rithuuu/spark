@@ -1,6 +1,6 @@
 // Types the hero lines (data-texts in index.html) behind the portrait with the Originkit Type Sequence (bundled in assets/peel-sticker.js).
 // The text and font come from index.html and indie.css; the cursor is sized from the font size so it scales with the headline.
-import { mountTypeSequence } from './assets/peel-sticker.js';
+import { mountTypeSequence } from './assets/peel-sticker.js?v=20261225a';
 const box = document.getElementById('heroHi');
 if (box) {
   const texts = box.dataset.texts.split('|').map(t => t.replace(/\\n/g, '\n'));
