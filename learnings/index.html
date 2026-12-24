@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>53 tries to make her wink — Learnings — Rithika Rajesh</title>
+  <meta name="description" content="It took me five days, 53 attempts and 27 fixes to get a face on my portfolio to wink. My learning curve building it with an AI coding agent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/atelier.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="../indie.css?v=20261225e">
+  <link rel="stylesheet" href="../case.css?v=20261224g">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    /* this page only: the image sheets are dark, and the blog has tables and one chart */
+    .site-nav .nav-links a[aria-current="page"] { color: var(--text); }
+    .fig img, .fig img[src$=".svg"] { background: #0c0c0c; }
+    .post-table { width: 100%; max-width: 680px; border-collapse: collapse; margin: 8px 0 26px; font-size: 1.0625rem; }
+    .post-table th, .post-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--muted); line-height: 1.5; }
+    .post-table th { font: 400 .75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+    .post-table td:first-child { color: var(--text); }
+    .post-table .n { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; color: var(--text); }
+    .post-table tr.hot td { color: var(--accent); }
+    .post-table.skills td:first-child { white-space: nowrap; }   /* skill names stay whole */
+    .post-table .n:not(:last-child) { padding-right: 32px; width: 1%; white-space: nowrap; }   /* a number column with text after it keeps clear of that text */
+    .body .src { font: 400 .7812rem/1.6 var(--mono); color: var(--muted); }
+    .body .lesson { color: var(--text); font-weight: 600; font-size: 1.1875rem; margin: 30px 0 6px; }
+    .body .lesson + p { margin-top: 0; }
+    .body .signoff { color: var(--accent); font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.3; margin-top: 30px; }
+    .chart { margin: 40px 0 8px; padding: 22px 24px 14px; border: 1px solid var(--line); border-radius: 6px; background: #070707; }
+    .chart svg { display: block; width: 100%; height: auto; }
+    .chart figcaption { margin-top: 10px; font: 400 .7812rem/1.6 var(--mono); letter-spacing: .02em; color: var(--muted); }
+    .chart figcaption::before { content: "✦ "; color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-nav topbar">
+  <a class="brand" href="../index.html">Rithika</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="index.html" aria-current="page">Learnings</a>
+    <a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="../index.html#contact" class="btn cream">Let's talk</a>
+  </nav>
+</header>
+
+<main class="case">
+  <header class="chero wrap">
+    <div class="chero-main">
+      <a class="back" href="../index.html"><span aria-hidden="true">←</span> Home</a>
+      <p class="eyebrow">Learnings · Building with AI · The face on my home page</p>
+      <h1>53 tries to make her wink</h1>
+      <p class="lede">It took me five days, 53 attempts, 27 fixes and quite a bit of patience to get a face on my portfolio to wink.</p>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <div class="case-face" data-face="giggle" role="img" aria-label="Rithika giggling behind her hands"><canvas width="360" height="360" aria-hidden="true"></canvas></div>
+      <p class="glance-k">At a glance</p>
+      <dl class="facts"><div><dt>Time</dt><dd>5 days</dd></div><div><dt>Attempts</dt><dd>53</dd></div><div><dt>Fixes</dt><dd>27</dd></div><div><dt>Built with</dt><dd>An AI coding agent · three.js</dd></div><div><dt>Live</dt><dd>Version 46, on the <a href="../index.html">home page</a></dd></div></dl>
+    </aside>
+  </header>
+
+  <div class="wrap read">
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-k">Contents</p>
+      <ol>
+        <li><a href="#s01"><b>01</b> The idea</a></li>
+        <li><a href="#s02"><b>02</b> Numbers</a></li>
+        <li><a href="#s03"><b>03</b> Approaches</a></li>
+        <li><a href="#s04"><b>04</b> Evolution</a></li>
+        <li><a href="#s05"><b>05</b> 27 fixes</a></li>
+        <li><a href="#s06"><b>06</b> AI skills</a></li>
+        <li><a class="own" href="#s07"><b>07</b> What I learnt</a></li>
+        <li><a href="#s08"><b>08</b> Was it worth it?</a></li>
+      </ol>
+      <i class="toc-bar" aria-hidden="true"></i>
+    </nav>
+    <div class="secs">
+    <section class="sec reveal" aria-labelledby="s01">
+      <p class="lab"><b>01</b><span id="s01">The idea</span></p>
+      <div class="body">
+        <p>She floats against a black background, follows your cursor, blinks, smiles and winks when you scroll. That wink triggers a gold sparkle that reveals the rest of my portfolio.</p>
+        <p>Sounds simple, right? Not quite.</p>
+        <p>I built her using an AI coding agent, one prompt at a time. What started as a fun idea turned into five days of experimenting, breaking things and fixing them.</p>
+        <p>Here's a look at how she evolved and what I learnt along the way.</p>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="s02">
+      <p class="lab"><b>02</b><span>Numbers</span></p>
+      <div class="body"><h2 id="s02">Let's talk numbers</h2>
+        <table class="post-table">
+          <thead><tr><th>What</th><th class="n">Count</th></tr></thead>
+          <tbody>
+            <tr><td>Days spent</td><td class="n">5</td></tr>
+            <tr><td>Requests about the face</td><td class="n">52</td></tr>
+            <tr><td>Saved code edits</td><td class="n">60</td></tr>
+            <tr><td>Attempts worth keeping</td><td class="n">53</td></tr>
+            <tr><td>Approaches explored</td><td class="n">5</td></tr>
+            <tr><td>Fixes</td><td class="n">27</td></tr>
+            <tr><td>AI skills explored</td><td class="n">5</td></tr>
+            <tr><td>Skill runs</td><td class="n">25</td></tr>
+            <tr class="hot"><td>Final version</td><td class="n">46</td></tr>
+          </tbody>
+        </table>
+        <p class="src">These numbers are from my session history and saved code versions.</p>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="s03">
+      <p class="lab"><b>03</b><span>Approaches</span></p>
+      <div class="body"><h2 id="s03">Five approaches, one face that felt right</h2>
+        <p>I started with a hand-drawn SVG, experimented with layered illustrations, explored different 3D techniques and even tried placing my avatar inside a card.</p>
+        <p>None felt quite right.</p>
+        <figure class="fig"><img src="../assets/learnings/early-prototypes.webp?v=2" width="1100" height="1458" loading="lazy" decoding="async" alt="My original 2D illustration, then six early versions, each from the front and turned to the side: a hand-drawn SVG face, my illustration rigged, a depth-map 3D face that breaks apart at the side, my customised artwork, a glossy toy head, and the artwork as a 3D render."><figcaption>Where she began: my original illustration, then the early prototypes from the front and turned to the side.</figcaption></figure>
+        <p>So I went back to my own illustration. I customised the artwork to suit the portfolio, then converted the 2D drawing into a 3D render.</p>
+        <figure class="fig"><img src="../assets/learnings/custom-and-3d.webp" width="1824" height="970" loading="lazy" decoding="async" alt="Left: my customised 2D artwork. Right: the same face converted into a 3D render."><figcaption>My customised artwork, and the same face as a 3D render.</figcaption></figure>
+        <p>Next came movement. My first idea was to turn her whole face towards your cursor. Once I saw it, I wasn't happy with it.</p>
+        <p>That's when I realised a full 3D face wasn't needed. Turning her head added seams and stretched hair, and gave visitors nothing a glance couldn't. So I moved to 2.5D: she stays facing you, a floating relief against a black background, and comes alive through her eyes, movements and expressions instead.</p>
+        <p>From there, I worked on her eyes, expressions, blinking, wink and sparkle. I even experimented with making her talk using my own voice before deciding to pause that idea.</p>
+        <p>Eventually, version 46 made the cut. Three more attempts later, I rolled back to it.</p>
+        <figure class="chart">
+          <svg viewBox="0 0 760 330" role="img" aria-label="Attempts per stage: early prototypes 4, 3D relief build 8, talking 8, eyes rebuilt 16, smiles 4, wink and sparkle 10, rolled back 3">
+            <text x="0" y="22" fill="#f5f2ea" font-size="17" font-family="Inter Tight, sans-serif" font-weight="600">The eyes took the most attempts: 16 versions on their own</text>
+            <text x="0" y="46" fill="#9b978d" font-size="13" font-family="Inter Tight, sans-serif">Attempts per stage, 53 in all, in the order I built them</text>
+            <g font-family="Inter Tight, sans-serif" font-size="14">
+              <g transform="translate(0,76)"><text x="196" y="16" text-anchor="end" fill="#9b978d">Early prototypes</text><rect x="210" width="122" height="22" rx="3" fill="#3a3833"/><text x="342" y="16" fill="#f5f2ea">4</text></g>
+              <g transform="translate(0,112)"><text x="196" y="16" text-anchor="end" fill="#9b978d">3D relief build</text><rect x="210" width="245" height="22" rx="3" fill="#3a3833"/><text x="465" y="16" fill="#f5f2ea">8</text></g>
+              <g transform="translate(0,148)"><text x="196" y="16" text-anchor="end" fill="#9b978d">Talking (paused)</text><rect x="210" width="245" height="22" rx="3" fill="#3a3833"/><text x="465" y="16" fill="#f5f2ea">8</text></g>
+              <g transform="translate(0,184)"><text x="196" y="16" text-anchor="end" fill="#e6c15a" font-weight="600">Eyes rebuilt</text><rect x="210" width="490" height="22" rx="3" fill="#e6c15a"/><text x="710" y="16" fill="#e6c15a" font-weight="600">16</text></g>
+              <g transform="translate(0,220)"><text x="196" y="16" text-anchor="end" fill="#9b978d">Smiles</text><rect x="210" width="122" height="22" rx="3" fill="#3a3833"/><text x="342" y="16" fill="#f5f2ea">4</text></g>
+              <g transform="translate(0,256)"><text x="196" y="16" text-anchor="end" fill="#9b978d">Wink and sparkle</text><rect x="210" width="306" height="22" rx="3" fill="#3a3833"/><text x="526" y="16" fill="#f5f2ea">10</text></g>
+              <g transform="translate(0,292)"><text x="196" y="16" text-anchor="end" fill="#9b978d">Rolled back</text><rect x="210" width="92" height="22" rx="3" fill="#3a3833"/><text x="312" y="16" fill="#f5f2ea">3</text></g>
+              <line x1="210" x2="210" y1="70" y2="320" stroke="#262626"/>
+            </g>
+          </svg>
+          <figcaption>From my session history and saved code versions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="s04">
+      <p class="lab"><b>04</b><span>Evolution</span></p>
+      <div class="body"><h2 id="s04">Watching her evolve</h2>
+        <p>I saved every version, which means I can show the actual iterations rather than just the final result.</p>
+        <p>I've put together comparisons of the changes, including the mid-blinks, awkward winks, misaligned eyes and other little details that needed fixing. The first relief build is also shown from the side, because that's where the 3D problems showed up and why I moved to 2.5D.</p>
+        <p>Version 46, the one on my portfolio, is highlighted in gold.</p>
+        <figure class="fig"><img src="../assets/learnings/relief-fixes.webp?v=2" width="1100" height="866" loading="lazy" decoding="async" alt="3D relief build, where full 3D turned out not to be needed: the first build stretches the hair at the side; before and after pairs for a smoother head turn, a closed lid that matches the eyeshadow, and the grey halo removed."><figcaption>The 3D relief build, where I saw full 3D wasn't needed: the hair stretched at the side, so she moved to 2.5D.</figcaption></figure>
+        <figure class="fig"><img src="../assets/learnings/eye-fixes.webp" width="1100" height="1402" loading="lazy" decoding="async" alt="Eyes rebuilt, before and after: pupils that weren't round, a black ring round the iris, eyes looking different ways, irises at different heights, and an unnatural gaze when looking down."><figcaption>The eyes, before and after: round pupils, no black ring, eyes that move together and irises that sit level.</figcaption></figure>
+        <figure class="fig"><img src="../assets/learnings/smile-fixes.webp" width="1100" height="866" loading="lazy" decoding="async" alt="Smiles, before and after: the lid lowering when she looks down, and the teeth smile made smaller twice."><figcaption>Smiles: the lid lowering as she looks down, and a teeth smile that got smaller twice.</figcaption></figure>
+        <figure class="fig"><img src="../assets/learnings/wink-fixes.webp?v=2" width="1100" height="770" loading="lazy" decoding="async" alt="Wink, before and after, caught mid-wink: the liner tears, then the wink face ghosts over the eye, then the live wink; plus the live 2.5D version from the front, highlighted in gold."><figcaption>The wink, caught mid-wink: a torn liner, a ghosted eye, then the live wink in gold.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="s05">
+      <p class="lab"><b>05</b><span>27 fixes</span></p>
+      <div class="body"><h2 id="s05">27 things that didn't look or work right</h2>
+        <p>Getting something to move wasn't difficult for AI. Getting it to look natural was another story.</p>
+        <p>Out of 52 requests, 27 were corrections.</p>
+        <table class="post-table">
+          <thead><tr><th>Area</th><th class="n">Fixes</th></tr></thead>
+          <tbody>
+            <tr><td>Eyes and gaze</td><td class="n">9</td></tr>
+            <tr><td>Blink and wink</td><td class="n">6</td></tr>
+            <tr><td>Leftover artifacts</td><td class="n">3</td></tr>
+            <tr><td>Sparkle</td><td class="n">3</td></tr>
+            <tr><td>Talking and smiling</td><td class="n">3</td></tr>
+            <tr><td>Motion and delivery</td><td class="n">3</td></tr>
+          </tbody>
+        </table>
+        <p>From uneven pupils and robotic blinking to broken animations and unnatural smiles, the smallest details took the most effort.</p>
+        <p>Sometimes, fixing one thing broke another. That's where most of my time went.</p>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="s06">
+      <p class="lab"><b>06</b><span>AI skills</span></p>
+      <div class="body"><h2 id="s06">The 5 AI skills I experimented with</h2>
+        <p>I explored specialised skills to improve the AI agent's output.</p>
+        <table class="post-table skills">
+          <thead><tr><th>Skill</th><th class="n">Runs</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>img2threejs</td><td class="n">15</td><td>3D avatar and expressions</td></tr>
+            <tr><td>genjutsu</td><td class="n">5</td><td>Motion and animation</td></tr>
+            <tr><td>superdesign</td><td class="n">3</td><td>Portfolio layout exploration</td></tr>
+            <tr><td>unslop-anything</td><td class="n">2</td><td>UI consistency and refinement</td></tr>
+            <tr><td>liquid-design</td><td class="n">0</td><td>Attempted 3D motion workflow; couldn't get it working</td></tr>
+          </tbody>
+        </table>
+        <p>One thing stood out: good AI output isn't just about writing better prompts. Knowing which tools and skills to use makes a difference too.</p>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="s07">
+      <p class="lab"><b>07</b><span>What I learnt</span></p>
+      <div class="body"><h2 id="s07">Six things I learnt</h2>
+        <p class="lesson">1. Start with something that's yours.</p>
+        <p>My own avatar gave the result a personality that AI-generated faces couldn't.</p>
+        <p class="lesson">2. One prompt, one change.</p>
+        <p>Specific instructions made changes easier to evaluate and less likely to break something else.</p>
+        <p class="lesson">3. Show references, don't just describe.</p>
+        <p>Visual references communicated what words like "smooth" or "natural" couldn't.</p>
+        <p class="lesson">4. The last 10% needs a human eye.</p>
+        <p>AI could make things work, but my design judgement helped make them feel right.</p>
+        <p class="lesson">5. Know when to stop tweaking.</p>
+        <p>Sometimes an earlier version is better. Knowing when to stop is part of the process.</p>
+        <p class="lesson">6. Save every version.</p>
+        <p>Iteration history helped me compare, revisit and roll back without starting from scratch.</p>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="s08">
+      <p class="lab"><b>08</b><span>Was it worth it?</span></p>
+      <div class="body"><h2 id="s08">So, was it worth 53 attempts?</h2>
+        <p>Absolutely.</p>
+        <p>What started as a small portfolio interaction became a lesson in working with AI, breaking visual problems into smaller tasks and evaluating the quality of the output.</p>
+        <p>I realised that AI doesn't replace the creative process. It changes how we approach it.</p>
+        <p>AI helped me build her. But deciding how she should look, move and feel natural was still my job.</p>
+        <p>And after 53 attempts, I'm finally happy to let her wink at you.</p>
+      </div>
+    </section>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rithika Rajesh · Designed with care in Chennai</span>
+    <span><a href="../index.html#work">All work</a><a href="https://www.linkedin.com/in/rithika-rajesh/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/rajeshrithika" target="_blank" rel="noopener">Behance ↗</a></span>
+  </div>
+</footer>
+<script src="../case.js?v=20261224g"></script>
+<script src="../case-guide.js?v=20261224g"></script>
+<script src="../face-blink.js?v=20261225a"></script>
+</body>
+</html>

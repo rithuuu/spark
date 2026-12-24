@@ -218,6 +218,13 @@ html.opening .intro { position: fixed; inset: 0; z-index: 35; }
 .home h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1rem, 4vw, 3.375rem); line-height: 1.18; letter-spacing: -.01em;   /* the primary font; no width cap, the lines never wrap */ background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
 @keyframes home-in { from { opacity: 0; transform: translateY(18px); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 @media (max-width: 43.75em) { .site-nav .nav-links { gap: 14px; } .site-nav .nav-links a:not(.btn) { font-size: .875rem; } }
+/* phones: the name and the button share the top row, the four links get a row of their own; the bar stays about 86px tall, as before */
+@media (max-width: 30em) {
+  html { scroll-padding-top: 96px; }   /* clears the taller two-row bar */
+  .site-nav { flex-wrap: wrap; row-gap: 12px; padding: 18px 16px 10px; }
+  .site-nav .nav-links { flex: 1 0 100%; gap: 22px; }
+  .site-nav .nav-links .btn { position: absolute; top: 12px; right: 16px; padding: 8px 14px; font-size: .875rem; white-space: nowrap; }
+}
 @media (prefers-reduced-motion: reduce) { .entering .home h1, .entering .site-nav { animation: none; } }
 
 
